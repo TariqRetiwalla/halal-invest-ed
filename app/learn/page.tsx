@@ -58,16 +58,16 @@ export default function LearnPage() {
       <div className="mb-8">
         <div className="flex justify-between items-center mb-2">
           <span className="text-sm font-medium text-[#8aabcc]">
-            {loading ? '— of 5 lessons complete' : `${completedCount} of 5 lessons complete`}
+            {loading ? '— of 7 lessons complete' : `${completedCount} of 7 lessons complete`}
           </span>
           {!loading && (
-            <span className="text-sm text-[#4a6a9a]">{Math.round((completedCount / 5) * 100)}%</span>
+            <span className="text-sm text-[#4a6a9a]">{Math.round((completedCount / 7) * 100)}%</span>
           )}
         </div>
         <div className="h-2.5 bg-[#2d4f8a] rounded-full overflow-hidden">
           <div
             className="h-full bg-[#c9a84c] rounded-full transition-all duration-500"
-            style={{ width: loading ? '0%' : `${(completedCount / 5) * 100}%` }}
+            style={{ width: loading ? '0%' : `${(completedCount / 7) * 100}%` }}
           />
         </div>
       </div>

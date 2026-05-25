@@ -5,10 +5,11 @@ import { withAuth } from '@/lib/withAuth';
 export const GET = withAuth(async (req: NextRequest, { user }) => {
   try {
     const userId = user.sub;
-    const totalLessons = 5;
+    const totalLessons = 6;
 
     const completedRows = await prisma.lessonProgress.findMany({ where: { userId } });
-    const lessonsComplete = completedRows.length;
+    // Lesson 7 is optional — only lessons 1–6 count toward simulator access
+    const lessonsComplete = completedRows.filter((r) => r.lessonNumber <= 6).length;
 
     if (lessonsComplete === totalLessons) {
       return NextResponse.json({ accessible: true, lessonsComplete, totalLessons });

@@ -32,7 +32,13 @@ export const GET = withAuth(async (req: NextRequest, { user }) => {
     }
 
     const lessons = LESSONS.map((lesson) => {
-      const prevCompleted = lesson.number === 1 || completedNumbers.has(lesson.number - 1);
+      // Lesson 7 is optional — accessible after lesson 5, not lesson 6
+      const prevCompleted =
+        lesson.number === 1
+          ? true
+          : lesson.number === 7
+          ? completedNumbers.has(5)
+          : completedNumbers.has(lesson.number - 1);
 
       let accessible = prevCompleted;
 

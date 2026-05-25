@@ -20,7 +20,9 @@ const LESSON_TITLES: Record<number, string> = {
   2: 'Owning a piece of a real business (Musharakah)',
   3: 'The market: why prices move',
   4: 'Halal screening: what can you invest in?',
-  5: 'Building a portfolio: diversification and patience',
+  5: 'Crypto, ETFs, and halal investing',
+  6: 'Building a halal portfolio',
+  7: 'Real estate — a future consideration',
 };
 
 function Lesson1Content() {
@@ -214,6 +216,40 @@ function Lesson3Content() {
         Halal investors don't short. They only buy what they actually own, in companies they
         genuinely believe in.
       </p>
+
+      <h2>Market manipulation: gharar and zulm</h2>
+      <p>
+        Not every price movement is caused by genuine supply and demand. Sometimes people
+        deliberately try to manipulate prices — and Islam considers this a serious wrong.
+      </p>
+      <p>
+        A <strong>pump and dump</strong> scheme works like this: a group of people secretly buy
+        a large amount of shares in a small company to drive the price up. They then spread
+        excitement — fake "tips," made-up stories — to get ordinary investors to buy in. The
+        price climbs. Once enough people have bought in, the manipulators sell all their shares
+        at the inflated price, pocketing a profit. The price crashes. Everyone else loses.
+      </p>
+      <p>
+        This violates two key Islamic principles:
+      </p>
+      <ul>
+        <li>
+          <strong>Gharar</strong> (deception and uncertainty): buyers are misled about the true
+          value of what they're buying, making decisions based on false information planted by
+          someone acting in bad faith.
+        </li>
+        <li>
+          <strong>Zulm</strong> (injustice and wrongdoing): real people lose real money because
+          of deliberate deception. Every gain by the manipulators comes directly at someone
+          else's expense.
+        </li>
+      </ul>
+      <p>
+        Coordinated buying — where a group secretly agrees to all buy simultaneously to inflate
+        a price — is the same concept. A halal investor avoids these strategies entirely. They
+        buy based on genuine research, hold for the long term, and never try to trick others into
+        buying at an inflated price.
+      </p>
     </div>
   );
 }
@@ -293,6 +329,112 @@ function Lesson4Content() {
 function Lesson5Content() {
   return (
     <div className="prose-content">
+      <h2>What is cryptocurrency?</h2>
+      <p>
+        Cryptocurrency is a form of digital currency that uses cryptography to secure transactions
+        and control the creation of new units. Unlike a pound or dollar, no government or central
+        bank controls it. The most famous examples are Bitcoin, Ethereum, and thousands of others.
+      </p>
+      <p>
+        Transactions are recorded on a <strong>blockchain</strong> — a shared, tamper-resistant
+        ledger maintained by a global network of computers. No single company or person owns it.
+      </p>
+
+      <h2>Is crypto halal?</h2>
+      <p>
+        This is genuinely debated among Islamic scholars and there is no single unanimous answer.
+        The disagreement centres on a few key questions:
+      </p>
+      <ul>
+        <li>
+          Does crypto have <strong>real underlying value</strong>, or is its price driven purely
+          by speculation (maysir)?
+        </li>
+        <li>
+          Does the extreme price volatility create harmful levels of <strong>gharar</strong>
+          (uncertainty)?
+        </li>
+        <li>
+          Is it being used for genuine trade and investment, or primarily for gambling on price
+          movements?
+        </li>
+      </ul>
+      <p>
+        Many scholars view crypto as permissible in principle — it is a recognised medium of
+        exchange in many jurisdictions, and the blockchain has real utility. However, they caution
+        strongly against buying purely to gamble on price swings (maysir), and against certain
+        staking products that resemble earning interest.
+      </p>
+
+      <h2>Proof of work vs proof of stake</h2>
+      <p>
+        Blockchains need a way to verify transactions. Two main methods exist:
+      </p>
+      <p>
+        <strong>Proof of Work (PoW)</strong> — used by Bitcoin. Computers solve complex
+        mathematical puzzles to verify transactions and earn new coins as a reward. Scholars
+        generally view this as permissible — it's a genuine service provided in exchange for
+        payment.
+      </p>
+      <p>
+        <strong>Proof of Stake (PoS)</strong> — used by Ethereum and others. You lock up
+        ("stake") your coins to gain the right to verify transactions and earn a yield. Whether
+        PoS staking is halal is disputed: critics argue the yield resembles riba because coins
+        earn a return simply by being held, while proponents argue staking is a paid service
+        (securing the network). A qualified scholar's guidance matters here.
+      </p>
+
+      <h2>NFTs</h2>
+      <p>
+        An NFT (Non-Fungible Token) is a unique digital asset whose ownership is recorded on a
+        blockchain — it might represent digital art, a collectible, or access to a service.
+      </p>
+      <p>
+        If an NFT represents genuine ownership of something with real value, it may be
+        permissible to buy and sell. If it's purely speculative with no underlying use or value,
+        scholars would treat it similarly to gambling.
+      </p>
+
+      <h2>What is an ETF?</h2>
+      <p>
+        An <strong>ETF (Exchange-Traded Fund)</strong> is a type of investment that holds a
+        basket of assets — usually shares in many different companies — and trades on the stock
+        market just like a single share.
+      </p>
+      <p>
+        Instead of buying individual shares one by one, you buy one ETF that owns them all. A
+        technology ETF might hold shares in 50 tech companies. A global ETF might hold thousands
+        of companies across dozens of countries. ETFs offer instant diversification at low cost.
+      </p>
+
+      <h2>Screening an ETF</h2>
+      <p>
+        A halal investor can't just buy any ETF — a broad market ETF will almost certainly
+        include banks, alcohol companies, weapons manufacturers, and other haram businesses.
+        To screen an ETF:
+      </p>
+      <ul>
+        <li>Check what it <strong>holds</strong>: does the fund exclude haram sectors?</li>
+        <li>
+          Check the fund's <strong>interest income</strong>: does the fund earn interest from
+          lending or cash holdings beyond the 5% threshold?
+        </li>
+        <li>
+          Check if the fund is <strong>Shariah-certified</strong>: a growing number of dedicated
+          halal ETFs are certified by Islamic scholars (examples include Wahed Invest and SP Funds).
+        </li>
+      </ul>
+      <p>
+        In the simulator, you'll screen both individual companies and ETFs. The ETF questions
+        test whether you can evaluate a whole basket, not just a single company.
+      </p>
+    </div>
+  );
+}
+
+function Lesson6Content() {
+  return (
+    <div className="prose-content">
       <h2>Don't put everything in one place</h2>
       <p>
         Even if you've found a halal company that looks excellent, putting all your money into a
@@ -349,15 +491,96 @@ function Lesson5Content() {
 
       <h2>Putting it all together</h2>
       <p>
-        You've now covered the full picture. You know what wealth is and why it matters. You
+        You've now covered the full curriculum. You know what wealth is and why it matters. You
         understand how owning shares in real businesses creates real profit. You know how markets
-        work and why prices move. You can screen a company for halal compliance. And you understand
-        how to build a diversified portfolio that can withstand setbacks and grow over time.
+        work, why prices move, and how manipulation violates Islamic principles. You can screen a
+        company for halal compliance. You understand how crypto and ETFs fit into an Islamic
+        framework. And you know how to build a diversified portfolio that can withstand setbacks
+        and grow over time.
       </p>
       <p>
         The next step is practice. The simulator will let you apply everything you've learned —
-        screen real (fictional) companies, build a portfolio, and see how your decisions play out.
-        Good luck.
+        screen real (fictional) companies and ETFs, build a portfolio, and see how your decisions
+        play out. Good luck.
+      </p>
+    </div>
+  );
+}
+
+function Lesson7Content() {
+  return (
+    <div className="prose-content">
+      <h2>Why real estate matters — but not yet</h2>
+      <p>
+        Real estate — property — is one of the oldest and most reliable ways to build wealth.
+        People need places to live and work. Land doesn't disappear. A well-located property
+        can generate rental income and grow in value over decades.
+      </p>
+      <p>
+        But for most young people, buying property is far in the future. This lesson isn't a
+        guide to buying a house tomorrow — it's a preview of what to understand when the time
+        comes, so you can make the right choices when you get there.
+      </p>
+
+      <h2>The problem: conventional mortgages and riba</h2>
+      <p>
+        The standard way most people buy property is through a <strong>mortgage</strong> — a
+        loan from a bank, repaid over 25–35 years with interest.
+      </p>
+      <p>
+        This is riba. The bank lends you money and charges a fixed extra amount on top,
+        regardless of how the property performs. Islam is clear that interest-based borrowing is
+        prohibited — for the borrower as well as the lender. A conventional mortgage is not a
+        halal option.
+      </p>
+
+      <h2>Halal alternatives: Diminishing Musharakah</h2>
+      <p>
+        Several Islamic banks and finance providers offer halal home purchase plans. The most
+        common structure is <strong>Diminishing Musharakah</strong>:
+      </p>
+      <ul>
+        <li>The bank and the buyer <strong>co-own</strong> the property together.</li>
+        <li>The buyer pays <strong>rent</strong> for the bank's share of the property.</li>
+        <li>Over time, the buyer gradually <strong>buys out</strong> the bank's share.</li>
+        <li>As the buyer's ownership share increases, the rent decreases.</li>
+        <li>Eventually, the buyer owns 100% and the arrangement ends.</li>
+      </ul>
+      <p>
+        No interest is charged. The return to the bank is rent — a real payment for real use of
+        real property. The risk and ownership are shared genuinely.
+      </p>
+
+      <h2>REITs: investing in property without buying property</h2>
+      <p>
+        A <strong>REIT (Real Estate Investment Trust)</strong> is a company that owns
+        income-producing properties — offices, warehouses, apartments. REITs trade on the stock
+        market like ordinary shares, offering property exposure without a large deposit.
+      </p>
+      <p>
+        But halal screening still applies. Ask:
+      </p>
+      <ul>
+        <li>Does the REIT hold properties with tenants in haram businesses (alcohol, gambling)?</li>
+        <li>Does the REIT carry significant interest-based debt?</li>
+        <li>Is more than 5% of its income from interest or non-permissible sources?</li>
+      </ul>
+      <p>
+        A Shariah-compliant REIT focuses on permissible property types and avoids interest-based
+        financing.
+      </p>
+
+      <h2>Keeping this in perspective</h2>
+      <p>
+        You don't need to make any property decisions today. This lesson exists so that when the
+        conversation comes up — when you hear about mortgages, when a family member is buying a
+        house, when you start thinking about your own future — you'll already understand the
+        Islamic perspective and what your options are.
+      </p>
+      <p>
+        Key takeaways: conventional mortgages are riba and not permitted. Halal home purchase
+        structures exist and are growing in availability. Property can be part of a halal
+        portfolio, but it requires careful screening — just like stocks and ETFs.
       </p>
     </div>
   );
@@ -369,6 +592,8 @@ const LESSON_CONTENT: Record<number, React.FC> = {
   3: Lesson3Content,
   4: Lesson4Content,
   5: Lesson5Content,
+  6: Lesson6Content,
+  7: Lesson7Content,
 };
 
 export default function LessonPage() {
@@ -380,7 +605,7 @@ export default function LessonPage() {
 
   const idParam = params?.id;
   const lessonNumber = typeof idParam === 'string' ? parseInt(idParam, 10) : NaN;
-  const isValidId = !isNaN(lessonNumber) && lessonNumber >= 1 && lessonNumber <= 5;
+  const isValidId = !isNaN(lessonNumber) && lessonNumber >= 1 && lessonNumber <= 7;
 
   useEffect(() => {
     if (!isValidId) {
@@ -414,8 +639,12 @@ export default function LessonPage() {
         const updated: Lesson[] = data.lessons;
         setLessons(updated);
 
-        if (lessonNumber === 5) {
+        if (lessonNumber === 6) {
           router.push('/play');
+          return;
+        }
+
+        if (lessonNumber === 7) {
           return;
         }
 
@@ -527,7 +756,7 @@ export default function LessonPage() {
       {/* Navigation */}
       {quizComplete && (
         <div className="mt-10 flex justify-end gap-3">
-          {hasNext && nextLesson?.accessible ? (
+          {hasNext && nextLesson?.accessible && lessonNumber < 6 ? (
             <Link
               href={`/learn/${lessonNumber + 1}`}
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-[#c9a84c] text-[#0f1f3d] hover:bg-[#b5923a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f1f3d]"

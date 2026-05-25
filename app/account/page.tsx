@@ -33,6 +33,8 @@ interface ClassData {
     classCode: string;
     name: string;
     simulatorUnlocked: boolean;
+    marketPaused: boolean;
+    marketEnded: boolean;
   };
   lessonLocks: LessonLock[];
   students: Student[];
@@ -55,11 +57,13 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 const LESSON_TITLES: Record<number, string> = {
-  1: 'What is Halal Investing?',
-  2: 'The Three Screens',
-  3: 'Interest and Riba',
-  4: 'Reading a Company',
-  5: 'Building a Portfolio',
+  1: 'What is wealth and how does it grow?',
+  2: 'Owning a piece of a real business (Musharakah)',
+  3: 'The market: why prices move',
+  4: 'Halal screening: what can you invest in?',
+  5: 'Crypto, ETFs, and halal investing',
+  6: 'Building a halal portfolio',
+  7: 'Real estate — a future consideration',
 };
 
 // ─── Skeleton helper ──────────────────────────────────────────────────────────
@@ -164,6 +168,11 @@ export default function AccountPage() {
   const [clubLoaded, setClubLoaded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [simulatorUnlocking, setSimulatorUnlocking] = useState(false);
+  const [marketToggling, setMarketToggling] = useState(false);
+  const [showBriefingModal, setShowBriefingModal] = useState(false);
+  const [briefingSecondsLeft, setBriefingSecondsLeft] = useState(12);
+  const [endingMarket, setEndingMarket] = useState(false);
+  const [showEndConfirm, setShowEndConfirm] = useState(false);
   const [lessonToggling, setLessonToggling] = useState<Record<number, boolean>>({});
   const [clubLeaderboard, setClubLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [clubLeaderboardLoading, setClubLeaderboardLoading] = useState(false);
@@ -281,6 +290,13 @@ export default function AccountPage() {
     }
   }
 
+  // ── Briefing modal countdown ────────────────────────────────────────────────
+  useEffect(() => {
+    if (!showBriefingModal || briefingSecondsLeft <= 0) return;
+    const id = setTimeout(() => setBriefingSecondsLeft((s) => s - 1), 1000);
+    return () => clearTimeout(id);
+  }, [showBriefingModal, briefingSecondsLeft]);
+
   // ── Copy class code to clipboard ───────────────────────────────────────────
   function handleCopy(code: string) {
     navigator.clipboard.writeText(code).then(() => {
@@ -307,6 +323,94 @@ export default function AccountPage() {
       }
     } finally {
       setSimulatorUnlocking(false);
+    }
+  }
+
+  // ── Open market (called directly or after briefing modal) ──────────────────
+  async function openMarket() {
+    if (!classData) return;
+    setMarketToggling(true);
+    setClassData((prev) =>
+      prev ? { ...prev, class: { ...prev.class, marketPaused: false } } : prev
+    );
+    try {
+      const res = await fetch('/api/teacher/market', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'open' }),
+      });
+      if (!res.ok) {
+        setClassData((prev) =>
+          prev ? { ...prev, class: { ...prev.class, marketPaused: true } } : prev
+        );
+      }
+    } catch {
+      setClassData((prev) =>
+        prev ? { ...prev, class: { ...prev.class, marketPaused: true } } : prev
+      );
+    } finally {
+      setMarketToggling(false);
+    }
+  }
+
+  // ── Toggle market pause ─────────────────────────────────────────────────────
+  async function handleMarketToggle() {
+    if (!classData) return;
+    if (classData.class.marketPaused) {
+      const seen = typeof window !== 'undefined' ? localStorage.getItem('market_briefing_seen') : '1';
+      if (!seen) {
+        setBriefingSecondsLeft(12);
+        setShowBriefingModal(true);
+        return;
+      }
+      await openMarket();
+    } else {
+      setMarketToggling(true);
+      setClassData((prev) =>
+        prev ? { ...prev, class: { ...prev.class, marketPaused: true } } : prev
+      );
+      try {
+        const res = await fetch('/api/teacher/market', {
+          method: 'PATCH',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'pause' }),
+        });
+        if (!res.ok) {
+          setClassData((prev) =>
+            prev ? { ...prev, class: { ...prev.class, marketPaused: false } } : prev
+          );
+        }
+      } catch {
+        setClassData((prev) =>
+          prev ? { ...prev, class: { ...prev.class, marketPaused: false } } : prev
+        );
+      } finally {
+        setMarketToggling(false);
+      }
+    }
+  }
+
+  // ── End stock market game ───────────────────────────────────────────────────
+  async function handleEndMarket() {
+    if (!classData) return;
+    setEndingMarket(true);
+    try {
+      const res = await fetch('/api/teacher/market', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'end' }),
+      });
+      if (res.ok) {
+        setClassData((prev) =>
+          prev ? { ...prev, class: { ...prev.class, marketEnded: true, marketPaused: true } } : prev
+        );
+        setShowEndConfirm(false);
+      }
+    } finally {
+      setEndingMarket(false);
     }
   }
 
@@ -384,6 +488,43 @@ export default function AccountPage() {
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+
+      {/* ── Teacher briefing modal ─────────────────────────────────────────── */}
+      {showBriefingModal && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center px-4" role="dialog" aria-modal="true" aria-labelledby="briefing-title">
+          <div className="bg-[#0f1f3d] border border-[#2d4f8a] rounded-2xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+            <h2 id="briefing-title" className="text-lg font-bold text-[#e8eeff]">Before you open the market</h2>
+            <p className="text-sm text-[#8aabcc]">
+              The stock market game runs indefinitely — students build a portfolio over weeks, not in a single session. Here&apos;s how to get the most from it.
+            </p>
+            <div className="space-y-3">
+              {[
+                { title: '24/7 open', body: 'Students trade any time they log in and react to news whenever they check in. Good for motivated, self-directed students.' },
+                { title: 'Class-time only', body: 'Everyone trades at the same time. Enables live discussion — "why did you buy that company?" More structured, more debate.' },
+                { title: 'Pause as a teaching tool', body: 'Pause before a lesson, teach the concept, then open the market — students immediately apply what they just learned with real stakes.' },
+                { title: 'Ending the game', body: 'End at any time — end of term, end of year — to freeze the leaderboard and celebrate final rankings.' },
+              ].map(({ title, body }) => (
+                <div key={title} className="bg-[#162550] rounded-xl border border-[#2d4f8a] p-4">
+                  <p className="text-sm font-semibold text-[#c9a84c] mb-1">{title}</p>
+                  <p className="text-xs text-[#8aabcc]">{body}</p>
+                </div>
+              ))}
+            </div>
+            <button
+              onClick={async () => {
+                localStorage.setItem('market_briefing_seen', '1');
+                setShowBriefingModal(false);
+                await openMarket();
+              }}
+              disabled={briefingSecondsLeft > 0}
+              className="w-full rounded-xl bg-[#c9a84c] text-[#0f1f3d] py-3 text-sm font-semibold hover:bg-[#b5923a] disabled:opacity-50 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"
+            >
+              {briefingSecondsLeft > 0 ? `Continue in ${briefingSecondsLeft}s…` : 'Open market for class'}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-[#e8eeff]">Hi, {user.username}</h1>
@@ -710,7 +851,94 @@ export default function AccountPage() {
                     </p>
                   </div>
 
-                  {/* ── Section 2: Simulator access ───────────────────────── */}
+                  {/* ── Section 2: Market trading ──────────────────────────── */}
+                  <div className="bg-[#162550] rounded-xl border border-[#2d4f8a] p-5">
+                    <p className="text-xs font-medium text-[#4a6a9a] uppercase tracking-wide mb-3">
+                      Market trading
+                    </p>
+
+                    {classData.class.marketEnded ? (
+                      <div className="space-y-2">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#1d3268] text-[#8aabcc] border border-[#2d4f8a]">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#8aabcc] inline-block" />
+                          Game ended — leaderboard frozen
+                        </span>
+                        <p className="text-xs text-[#4a6a9a] mt-2">
+                          The stock market game has ended for your class. Final rankings are locked in.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        {/* Pause / open toggle */}
+                        {classData.class.marketPaused ? (
+                          <div className="flex items-center gap-3 flex-wrap">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#2a2010] text-[#c9a84c] border border-[#c9a84c]">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#c9a84c] inline-block" />
+                              Market paused
+                            </span>
+                            <button
+                              onClick={handleMarketToggle}
+                              disabled={marketToggling}
+                              className="rounded-xl py-2.5 px-4 text-sm font-semibold transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] bg-[#c9a84c] text-[#0f1f3d] hover:bg-[#b5923a] disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                              {marketToggling ? 'Updating…' : 'Open market for class'}
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-3 flex-wrap">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0a2010] text-[#4aad70] border border-[#2a7a4b]">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#4aad70] inline-block" />
+                              Market open for class
+                            </span>
+                            <button
+                              onClick={handleMarketToggle}
+                              disabled={marketToggling}
+                              className="rounded-xl py-2.5 px-4 text-sm font-semibold transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] bg-[#2a1010] text-[#f08080] border border-[#8b2a2a] hover:bg-[#3a1515] disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                              {marketToggling ? 'Updating…' : 'Pause market'}
+                            </button>
+                          </div>
+                        )}
+
+                        {/* End game */}
+                        <div className="pt-3 border-t border-[#2d4f8a]">
+                          {!showEndConfirm ? (
+                            <button
+                              onClick={() => setShowEndConfirm(true)}
+                              className="text-xs text-[#4a6a9a] hover:text-[#f08080] underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] rounded"
+                            >
+                              End Stock Market Game for class
+                            </button>
+                          ) : (
+                            <div className="bg-[#2a0808] border border-[#8b2a2a] rounded-xl p-4 space-y-3">
+                              <p className="text-sm font-semibold text-[#f08080]">End the game permanently?</p>
+                              <p className="text-xs text-[#8aabcc]">
+                                This freezes the leaderboard for your class. Students cannot trade after this. It cannot be undone.
+                              </p>
+                              <div className="flex gap-2 flex-wrap">
+                                <button
+                                  onClick={handleEndMarket}
+                                  disabled={endingMarket}
+                                  className="rounded-xl py-2 px-4 text-sm font-semibold bg-[#8b2a2a] text-[#f08080] hover:bg-[#a03a3a] disabled:opacity-50 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f08080]"
+                                >
+                                  {endingMarket ? 'Ending…' : 'Confirm — end the game'}
+                                </button>
+                                <button
+                                  onClick={() => setShowEndConfirm(false)}
+                                  disabled={endingMarket}
+                                  className="rounded-xl py-2 px-4 text-sm font-semibold border border-[#2d4f8a] text-[#8aabcc] hover:border-[#c9a84c] hover:text-[#e8eeff] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"
+                                >
+                                  Cancel
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* ── Section 3: Simulator access ───────────────────────── */}
                   <div className="bg-[#162550] rounded-xl border border-[#2d4f8a] p-5">
                     <p className="text-xs font-medium text-[#4a6a9a] uppercase tracking-wide mb-3">
                       Simulator access
@@ -723,7 +951,7 @@ export default function AccountPage() {
                     ) : (
                       <div>
                         <p className="text-sm text-[#8aabcc] mb-3">
-                          The simulator is locked. Students must complete all 5 lessons first,
+                          The simulator is locked. Students must complete Lessons 1–6 first,
                           or you can unlock early for your whole class.
                         </p>
                         <button
@@ -745,7 +973,7 @@ export default function AccountPage() {
                       </p>
                     </div>
                     <ul className="divide-y divide-[#2d4f8a]">
-                      {[1, 2, 3, 4, 5].map((n) => {
+                      {[1, 2, 3, 4, 5, 6, 7].map((n) => {
                         const lock = classData.lessonLocks.find(
                           (l) => l.lessonNumber === n
                         );
@@ -813,7 +1041,7 @@ export default function AccountPage() {
                                   {student.username}
                                 </p>
                                 <p className="text-xs text-[#8aabcc] mt-0.5">
-                                  {student.lessonsCompleted}/5 lessons completed
+                                  {student.lessonsCompleted}/7 lessons completed
                                 </p>
                               </div>
                               <div className="text-right flex-shrink-0">

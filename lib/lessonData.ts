@@ -17,7 +17,9 @@ export const LESSONS: LessonMeta[] = [
   { number: 2, title: 'Owning a piece of a real business (Musharakah)', slug: 'musharakah' },
   { number: 3, title: 'The market: why prices move', slug: 'why-prices-move' },
   { number: 4, title: 'Halal screening: what can you invest in?', slug: 'halal-screening' },
-  { number: 5, title: 'Building a portfolio: diversification and patience', slug: 'portfolio-building' },
+  { number: 5, title: 'Crypto, ETFs, and halal investing', slug: 'crypto-and-etfs' },
+  { number: 6, title: 'Building a halal portfolio', slug: 'portfolio-building' },
+  { number: 7, title: 'Real estate — a future consideration', slug: 'real-estate' },
 ];
 
 const QUIZ_DATA: Record<number, QuizQuestion[]> = {
@@ -204,18 +206,18 @@ const QUIZ_DATA: Record<number, QuizQuestion[]> = {
     },
     {
       id: 'l3q4',
-      question: 'What is gharar in Islamic finance?',
+      question: 'Why is a "pump and dump" scheme haram?',
       options: [
-        { id: 'a', text: 'A type of halal investment fund' },
-        { id: 'b', text: 'Excessive uncertainty or deception in a transaction' },
-        { id: 'c', text: 'A profit-sharing agreement between two businesses' },
-        { id: 'd', text: 'The interest charged on a bank loan' },
+        { id: 'a', text: 'It is only done by large banks, not individual investors' },
+        { id: 'b', text: 'It involves deception and causes real harm to other investors' },
+        { id: 'c', text: 'It is haram only if the company being pumped is in a haram sector' },
+        { id: 'd', text: 'It is haram because it always leads to market crashes' },
       ],
       correctOptionId: 'b',
       explanations: {
-        a: 'Gharar is not a type of fund — it is a concept describing forbidden uncertainty or ambiguity in a contract.',
-        c: 'A profit-sharing agreement describes Musharakah or Mudarabah, not gharar.',
-        d: 'Interest on a loan is riba — gharar refers to deceptive or excessively uncertain transactions.',
+        a: 'Pump and dump is carried out by individuals and groups, not only banks — and the source doesn\'t change whether it\'s haram.',
+        c: 'The manipulation itself is haram regardless of the company\'s sector — the prohibition is about gharar and zulm, not the sector.',
+        d: 'The harm to individual investors — being deceived into buying at inflated prices — is the core issue, not the broader market effect.',
       },
     },
   ],
@@ -288,6 +290,72 @@ const QUIZ_DATA: Record<number, QuizQuestion[]> = {
   5: [
     {
       id: 'l5q1',
+      question: 'What is the main Islamic concern about most cryptocurrencies as investments?',
+      options: [
+        { id: 'a', text: 'They are only accessible to wealthy investors' },
+        { id: 'b', text: 'They involve excessive speculation and uncertainty (maysir and gharar)' },
+        { id: 'c', text: 'They are banned by most governments' },
+        { id: 'd', text: 'They can only be purchased using a credit card' },
+      ],
+      correctOptionId: 'b',
+      explanations: {
+        a: 'Accessibility is not the Islamic objection — crypto is widely available. The concern is about its speculative nature.',
+        c: 'Crypto is not universally banned — the prohibition relates to maysir and gharar, not government regulation.',
+        d: 'How you buy crypto is not the issue — the concern is the speculative structure of most cryptocurrencies.',
+      },
+    },
+    {
+      id: 'l5q2',
+      question: 'Why might staking in a proof-of-stake cryptocurrency concern Islamic scholars?',
+      options: [
+        { id: 'a', text: 'Staking uses too much electricity' },
+        { id: 'b', text: 'Staking is only available to large institutions' },
+        { id: 'c', text: 'Staking rewards can resemble interest — earning a passive return just for holding' },
+        { id: 'd', text: 'Staking is always permissible because there is no debt involved' },
+      ],
+      correctOptionId: 'c',
+      explanations: {
+        a: 'Energy consumption is a concern with proof-of-work mining, not staking — the Islamic concern here is about the return structure.',
+        b: 'Staking is widely available to individual investors, not just institutions.',
+        d: 'The absence of debt doesn\'t automatically make something halal — earning a passive return for simply holding an asset is structurally similar to riba.',
+      },
+    },
+    {
+      id: 'l5q3',
+      question: 'What is an ETF?',
+      options: [
+        { id: 'a', text: 'A type of cryptocurrency' },
+        { id: 'b', text: 'A halal certificate issued by Islamic scholars' },
+        { id: 'c', text: 'A fund that holds a basket of different investments, traded on a stock exchange' },
+        { id: 'd', text: 'A savings account that earns no interest' },
+      ],
+      correctOptionId: 'c',
+      explanations: {
+        a: 'ETF stands for Exchange-Traded Fund — it has nothing to do with cryptocurrency.',
+        b: 'Halal certification comes from scholars and screening bodies, not from an ETF structure.',
+        d: 'A savings account is a bank product — an ETF is a market-traded investment fund holding many assets.',
+      },
+    },
+    {
+      id: 'l5q4',
+      question: 'When screening an ETF for halal compliance, what must you check?',
+      options: [
+        { id: 'a', text: 'The fund\'s name and the brand behind it' },
+        { id: 'b', text: 'The sectors and financial ratios of the companies held inside the fund' },
+        { id: 'c', text: 'Whether the ETF\'s price has increased recently' },
+        { id: 'd', text: 'The nationality of the fund manager' },
+      ],
+      correctOptionId: 'b',
+      explanations: {
+        a: 'A fund\'s name tells you nothing about its holdings — a "Global Growth" fund could hold alcohol or weapons companies.',
+        c: 'Recent price performance has no bearing on whether the fund\'s holdings are halal.',
+        d: 'The fund manager\'s nationality is irrelevant — what matters is what the fund actually holds.',
+      },
+    },
+  ],
+  6: [
+    {
+      id: 'l6q1',
       question: 'What does diversification mean for your investments?',
       options: [
         { id: 'a', text: 'Putting all your money into one strong company' },
@@ -303,7 +371,7 @@ const QUIZ_DATA: Record<number, QuizQuestion[]> = {
       },
     },
     {
-      id: 'l5q2',
+      id: 'l6q2',
       question: 'Why does a long-term halal investor have an advantage?',
       options: [
         { id: 'a', text: 'They avoid all investment risk' },
@@ -319,7 +387,7 @@ const QUIZ_DATA: Record<number, QuizQuestion[]> = {
       },
     },
     {
-      id: 'l5q3',
+      id: 'l6q3',
       question: 'What is the main benefit of staying invested for a long time?',
       options: [
         { id: 'a', text: 'Share prices only go up over long periods' },
@@ -335,19 +403,69 @@ const QUIZ_DATA: Record<number, QuizQuestion[]> = {
       },
     },
     {
-      id: 'l5q4',
-      question: 'Which of these describes a patient, halal investor?',
+      id: 'l6q4',
+      question: 'When including crypto in a halal portfolio, what should you do first?',
       options: [
-        { id: 'a', text: 'Selling every time the market drops to protect their money' },
-        { id: 'b', text: 'Checking prices every hour to find the best moment to buy' },
-        { id: 'c', text: 'Holding good businesses through short-term drops, focused on long-term value' },
-        { id: 'd', text: 'Only buying shares after prices have risen sharply' },
+        { id: 'a', text: 'Make it the majority of your portfolio since it grows fastest' },
+        { id: 'b', text: 'Check whether scholars consider it permissible and ensure it serves a real economic purpose' },
+        { id: 'c', text: 'Any cryptocurrency is acceptable as long as you don\'t trade it frequently' },
+        { id: 'd', text: 'Crypto replaces the need for stock investments in a halal portfolio' },
+      ],
+      correctOptionId: 'b',
+      explanations: {
+        a: 'Crypto is highly volatile — making it the majority of a portfolio is very risky and the opposite of a diversified approach.',
+        c: 'The asset itself must pass screening, not just the trading behaviour — how often you trade doesn\'t change what the asset is.',
+        d: 'Crypto and stocks serve different roles and one doesn\'t replace the other in a well-diversified portfolio.',
+      },
+    },
+  ],
+  7: [
+    {
+      id: 'l7q1',
+      question: 'Why is a conventional mortgage generally considered haram?',
+      options: [
+        { id: 'a', text: 'Houses are too expensive for halal investors' },
+        { id: 'b', text: 'Property values can fall, making it a risky investment' },
+        { id: 'c', text: 'A conventional mortgage involves paying interest (riba) on borrowed money' },
+        { id: 'd', text: 'Mortgages are only available to non-Muslims' },
       ],
       correctOptionId: 'c',
       explanations: {
-        a: 'Selling on every drop locks in losses and means you miss the recovery — patient investors hold through short-term volatility.',
-        b: 'Checking prices every hour encourages panic and emotional decisions — the opposite of patient, long-term thinking.',
-        d: 'Only buying after sharp rises means buying at high prices — patient investors look for good businesses at fair value, not momentum.',
+        a: 'The cost of housing is not the Islamic objection — the structure of the conventional mortgage is the issue.',
+        b: 'Investment risk is not an Islamic objection — the prohibition is specifically about the riba built into the mortgage contract.',
+        d: 'Mortgages are available to anyone — the issue is the interest structure, not who can access them.',
+      },
+    },
+    {
+      id: 'l7q2',
+      question: 'What is Diminishing Musharakah?',
+      options: [
+        { id: 'a', text: 'A savings account that reduces in value over time' },
+        { id: 'b', text: 'A partnership where one party gradually buys out the other\'s share until they own it fully' },
+        { id: 'c', text: 'A form of interest that reduces each year' },
+        { id: 'd', text: 'A tax on property purchases in Islamic countries' },
+      ],
+      correctOptionId: 'b',
+      explanations: {
+        a: 'This is not a savings product — it is a property financing structure used as a halal alternative to a conventional mortgage.',
+        c: 'Diminishing Musharakah has nothing to do with interest — it is a partnership structure, not a loan.',
+        d: 'It is not a tax — it is a contract where the bank and buyer jointly own the property, and the buyer gradually buys out the bank\'s share.',
+      },
+    },
+    {
+      id: 'l7q3',
+      question: 'Why might a REIT (Real Estate Investment Trust) fail halal screening?',
+      options: [
+        { id: 'a', text: 'REITs can only be owned by large corporations' },
+        { id: 'b', text: 'REITs often earn income from interest-bearing mortgages within their property portfolio' },
+        { id: 'c', text: 'Property prices in REITs always fall over time' },
+        { id: 'd', text: 'REITs are only available outside Muslim-majority countries' },
+      ],
+      correctOptionId: 'b',
+      explanations: {
+        a: 'REITs are widely available to individual investors on stock exchanges.',
+        c: 'Property values in REITs can and do rise — past performance is not the screening issue.',
+        d: 'REITs exist globally, including in countries with Muslim-majority populations such as Malaysia and Saudi Arabia.',
       },
     },
   ],
