@@ -3,6 +3,7 @@
 import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { useAuth } from '@/context/AuthContext';
 import CompanyCard from '@/components/simulator/CompanyCard';
 import AnswerButtons from '@/components/simulator/AnswerButtons';
 import FeedbackPanel from '@/components/simulator/FeedbackPanel';
@@ -49,6 +50,7 @@ interface AccessResponse {
   accessible: boolean;
   lessonsComplete: number;
   totalLessons: number;
+  marketEnded?: boolean;
   reason?: 'lessons_incomplete' | 'teacher_locked';
 }
 
@@ -225,6 +227,102 @@ function DoneState({
   );
 }
 
+function GameOverScreen() {
+  const { user } = useAuth();
+  const [loading, setLoading] = useState(true);
+  const [leaderboard, setLeaderboard] = useState<
+    Array<{ rank: number; username: string; cashBalance: number | null }>
+  >([]);
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const res = await fetch('/api/class/leaderboard', { credentials: 'include' });
+        if (!res.ok) return;
+        const data = await res.json();
+        setLeaderboard(data.leaderboard ?? []);
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
+  }, []);
+
+  function rowStyle(rank: number) {
+    if (rank === 1) return { border: 'border-[#c9a84c]', bg: 'bg-[#2a2010]', text: 'text-[#f0d98a]', label: '#1 🏆' };
+    if (rank === 2) return { border: 'border-[#8aabcc]', bg: 'bg-[#162550]', text: 'text-[#8aabcc]', label: '#2' };
+    if (rank === 3) return { border: 'border-[#c47a3a]', bg: 'bg-[#231508]', text: 'text-[#e8a060]', label: '#3' };
+    return { border: 'border-[#2d4f8a]', bg: 'bg-[#162550]', text: 'text-[#e8eeff]', label: `#${rank}` };
+  }
+
+  return (
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div className="bg-[#162550] border border-[#2d4f8a] rounded-2xl p-8 flex flex-col items-center text-center gap-6">
+        <div className="text-5xl" aria-hidden="true">🏆</div>
+
+        <div>
+          <h1 className="text-2xl font-bold text-[#e8eeff] mb-2">Game Over — Final Rankings</h1>
+          <p className="text-sm text-[#8aabcc]">
+            Congratulations on finishing the course. You&apos;re ready to invest in the real world.
+          </p>
+        </div>
+
+        {loading ? (
+          <div className="w-full space-y-2">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="h-14 bg-[#1d3268] rounded-xl animate-pulse" />
+            ))}
+          </div>
+        ) : leaderboard.length === 0 ? (
+          <p className="text-sm text-[#4a6a9a]">No rankings yet.</p>
+        ) : (
+          <div className="w-full space-y-2">
+            {leaderboard.map((entry) => {
+              const isMe = entry.username === user?.username;
+              const s = rowStyle(entry.rank);
+              return (
+                <div
+                  key={entry.rank}
+                  className={`flex items-center justify-between rounded-xl border px-4 py-3 ${s.border} ${s.bg}`}
+                  style={isMe && entry.rank > 3 ? { borderLeftColor: '#c9a84c', borderLeftWidth: '3px' } : undefined}
+                >
+                  <div className="flex items-center gap-3">
+                    <span className={`text-sm font-bold w-8 text-left ${s.text}`}>{s.label}</span>
+                    <span className={`text-sm font-semibold ${s.text}`}>
+                      {entry.username}
+                      {isMe && (
+                        <span className="ml-1.5 text-xs text-[#c9a84c] font-normal">(you)</span>
+                      )}
+                    </span>
+                  </div>
+                  <span className={`text-sm font-bold tabular-nums ${s.text}`}>
+                    {entry.cashBalance !== null ? `$${entry.cashBalance.toLocaleString()}` : '—'}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="w-full grid grid-cols-2 gap-3 pt-2">
+          <Link
+            href="/learn"
+            className="text-center rounded-xl border border-[#2d4f8a] bg-[#1d3268] hover:bg-[#2d4f8a] text-[#e8eeff] py-2.5 text-sm font-semibold transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"
+          >
+            Review your lessons
+          </Link>
+          <Link
+            href="/account"
+            className="text-center rounded-xl bg-[#c9a84c] hover:bg-[#b5923a] text-[#0f1f3d] py-2.5 text-sm font-semibold transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"
+          >
+            View your stats
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ─── Main page ────────────────────────────────────────────────────────────────
 
 function PlayPage() {
@@ -237,6 +335,7 @@ function PlayPage() {
   const [accessible, setAccessible] = useState(false);
   const [lessonsComplete, setLessonsComplete] = useState(0);
   const [totalLessons, setTotalLessons] = useState(6);
+  const [marketEnded, setMarketEnded] = useState(false);
 
   // Simulator state
   const [sessionKey, setSessionKey] = useState(0); // increment to restart
@@ -269,6 +368,7 @@ function PlayPage() {
 
         setLessonsComplete(data.lessonsComplete);
         setTotalLessons(data.totalLessons);
+        setMarketEnded(data.marketEnded ?? false);
 
         if (data.accessible || devMode) {
           setAccessible(true);
@@ -454,6 +554,10 @@ function PlayPage() {
 
   if (!accessible) {
     return <LockedState lessonsComplete={lessonsComplete} totalLessons={totalLessons} />;
+  }
+
+  if (accessible && marketEnded) {
+    return <GameOverScreen />;
   }
 
   if (phase === 'loading_companies') {
