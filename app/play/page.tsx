@@ -228,7 +228,7 @@ function DoneState({
 }
 
 function GameOverScreen() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [loading, setLoading] = useState(true);
   const [leaderboard, setLeaderboard] = useState<
     Array<{ rank: number; username: string; cashBalance: number | null }>
@@ -257,6 +257,7 @@ function GameOverScreen() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <DisclaimerBanner />
       <div className="bg-[#162550] border border-[#2d4f8a] rounded-2xl p-8 flex flex-col items-center text-center gap-6">
         <div className="text-5xl" aria-hidden="true">🏆</div>
 
@@ -267,7 +268,7 @@ function GameOverScreen() {
           </p>
         </div>
 
-        {loading ? (
+        {loading || authLoading ? (
           <div className="w-full space-y-2">
             {[1, 2, 3].map((i) => (
               <div key={i} className="h-14 bg-[#1d3268] rounded-xl animate-pulse" />
@@ -282,9 +283,8 @@ function GameOverScreen() {
               const s = rowStyle(entry.rank);
               return (
                 <div
-                  key={entry.rank}
-                  className={`flex items-center justify-between rounded-xl border px-4 py-3 ${s.border} ${s.bg}`}
-                  style={isMe && entry.rank > 3 ? { borderLeftColor: '#c9a84c', borderLeftWidth: '3px' } : undefined}
+                  key={entry.username}
+                  className={`flex items-center justify-between rounded-xl border px-4 py-3 ${s.border} ${s.bg}${isMe && entry.rank > 3 ? ' border-l-[3px] border-l-[#c9a84c]' : ''}`}
                 >
                   <div className="flex items-center gap-3">
                     <span className={`text-sm font-bold w-8 text-left ${s.text}`}>{s.label}</span>
