@@ -48,7 +48,7 @@ interface AnswerResponse {
 interface AccessResponse {
   accessible: boolean;
   lessonsComplete: number;
-  totalLessons: 5;
+  totalLessons: number;
   reason?: 'lessons_incomplete' | 'teacher_locked';
 }
 
@@ -123,7 +123,7 @@ function LockedState({ lessonsComplete, totalLessons }: { lessonsComplete: numbe
         <div>
           <h1 className="text-xl font-bold text-[#e8eeff] mb-1">The simulator is locked</h1>
           <p className="text-sm text-[#8aabcc]">
-            Complete all 5 lessons to unlock the simulator.
+            Complete all {totalLessons} lessons to unlock the simulator.
           </p>
         </div>
 
@@ -160,12 +160,10 @@ function LockedState({ lessonsComplete, totalLessons }: { lessonsComplete: numbe
 
 function DoneState({
   screeningCash,
-  finalTradingCash,
   history,
   onRestart,
 }: {
   screeningCash: number;
-  finalTradingCash: number;
   history: HistoryEntry[];
   onRestart: () => void;
 }) {
@@ -185,7 +183,7 @@ function DoneState({
         </div>
 
         <div>
-          <h1 className="text-xl font-bold text-[#e8eeff] mb-1">Session complete!</h1>
+          <h1 className="text-xl font-bold text-[#e8eeff] mb-1">Screening complete!</h1>
           <p className="text-sm text-[#8aabcc]">
             You screened {history.length} {history.length === 1 ? 'company' : 'companies'}.
           </p>
@@ -193,40 +191,35 @@ function DoneState({
 
         <div className="w-full grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-[#1d3268] border border-[#2d4f8a] p-4">
-            <p className="text-xs text-[#4a6a9a] mb-1">Entered trading with</p>
+            <p className="text-xs text-[#4a6a9a] mb-1">Cash balance</p>
             <p className="text-xl font-bold text-[#c9a84c]">${screeningCash.toLocaleString()}</p>
           </div>
           <div className="rounded-xl bg-[#1d3268] border border-[#2d4f8a] p-4">
-            <p className="text-xs text-[#4a6a9a] mb-1">Finished with</p>
-            <p className={`text-base font-bold ${finalTradingCash >= screeningCash ? 'text-[#4aad70]' : 'text-[#f08080]'}`}>
-              ${finalTradingCash.toLocaleString()}
-            </p>
-            <p className={`text-xs font-medium mt-0.5 ${finalTradingCash >= screeningCash ? 'text-[#4aad70]' : 'text-[#f08080]'}`}>
-              {finalTradingCash >= screeningCash ? '+' : ''}{(finalTradingCash - screeningCash).toLocaleString()} from trading
-            </p>
-          </div>
-          <div className="rounded-xl bg-[#1d3268] border border-[#2d4f8a] p-4 col-span-2">
             <p className="text-xs text-[#4a6a9a] mb-1">Accuracy</p>
             <p className="text-xl font-bold text-[#c9a84c]">{pct}%</p>
           </div>
         </div>
 
+        <p className="text-xs text-[#4a6a9a] text-center px-2">
+          Your portfolio and cash are saved. Come back any time to trade or screen more companies.
+        </p>
+
         <ScreeningHistory history={history} />
+
+        <Link
+          href="/account"
+          className="w-full inline-flex items-center justify-center rounded-xl bg-[#c9a84c] hover:bg-[#b5923a] text-[#0f1f3d] py-2.5 text-sm font-semibold transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"
+        >
+          View Portfolio
+        </Link>
 
         <button
           type="button"
           onClick={onRestart}
-          className="w-full rounded-xl bg-[#c9a84c] hover:bg-[#b5923a] text-[#0f1f3d] py-2.5 text-sm font-semibold transition-all duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c]"
-        >
-          Screen again
-        </button>
-
-        <Link
-          href="/learn"
           className="text-sm text-[#8aabcc] hover:text-[#e8eeff] underline underline-offset-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] rounded"
         >
-          Back to lessons
-        </Link>
+          Screen more companies
+        </button>
       </div>
     </div>
   );
@@ -243,6 +236,7 @@ function PlayPage() {
   const [accessLoading, setAccessLoading] = useState(true);
   const [accessible, setAccessible] = useState(false);
   const [lessonsComplete, setLessonsComplete] = useState(0);
+  const [totalLessons, setTotalLessons] = useState(6);
 
   // Simulator state
   const [sessionKey, setSessionKey] = useState(0); // increment to restart
@@ -255,7 +249,6 @@ function PlayPage() {
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [cashBalance, setCashBalance] = useState(500);
   const [watchlist, setWatchlist] = useState<WatchlistCompany[]>([]);
-  const [finalTradingCash, setFinalTradingCash] = useState(0);
   const [screeningFinalCash, setScreeningFinalCash] = useState(500);
 
   // ── Step 1: check access ───────────────────────────────────────────────────
@@ -275,6 +268,7 @@ function PlayPage() {
         if (cancelled) return;
 
         setLessonsComplete(data.lessonsComplete);
+        setTotalLessons(data.totalLessons);
 
         if (data.accessible || devMode) {
           setAccessible(true);
@@ -437,7 +431,6 @@ function PlayPage() {
     setCashBalance(500);
     setScreeningFinalCash(500);
     setWatchlist([]);
-    setFinalTradingCash(0);
     setSessionKey((k) => k + 1);
   }
 
@@ -460,7 +453,7 @@ function PlayPage() {
   }
 
   if (!accessible) {
-    return <LockedState lessonsComplete={lessonsComplete} totalLessons={5} />;
+    return <LockedState lessonsComplete={lessonsComplete} totalLessons={totalLessons} />;
   }
 
   if (phase === 'loading_companies') {
@@ -481,8 +474,7 @@ function PlayPage() {
           watchlist={watchlist}
           startingCash={cashBalance}
           sessionId={sessionId}
-          onComplete={(finalCash) => {
-            setFinalTradingCash(finalCash);
+          onComplete={() => {
             setPhase('done');
           }}
         />
@@ -502,7 +494,6 @@ function PlayPage() {
         )}
         <DoneState
           screeningCash={screeningFinalCash}
-          finalTradingCash={finalTradingCash}
           history={history}
           onRestart={handleRestart}
         />

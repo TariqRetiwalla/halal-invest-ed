@@ -85,17 +85,13 @@ export const POST = withAuth(async (req: NextRequest, { user }) => {
       blocked = true;
     }
 
-    // Look up the student's last balance for this game session from the DB.
-    // If no prior answer exists in this session (first answer), start at 500.
-    const lastAnswer = await prisma.simulatorSession.findFirst({
-      where: { userId: user.sub, gameSessionId: sessionId },
-      orderBy: { createdAt: 'desc' },
-      select: { cashBalance: true },
+    // Load persistent cash from portfolio_cash; initialize to 500 on first play
+    const cashRow = await prisma.portfolioCash.upsert({
+      where: { userId: user.sub },
+      create: { userId: user.sub, cashBalance: 500 },
+      update: {},
     });
-    const currentCash =
-      lastAnswer?.cashBalance != null && Number.isFinite(lastAnswer.cashBalance)
-        ? lastAnswer.cashBalance
-        : 500;
+    const currentCash = cashRow.cashBalance;
 
     let cashDelta = 0;
     if (isCorrect) {
@@ -110,18 +106,26 @@ export const POST = withAuth(async (req: NextRequest, { user }) => {
 
     const newCashBalance = Math.round(currentCash + cashDelta);
 
-    await prisma.simulatorSession.create({
-      data: {
-        userId: user.sub,
-        gameSessionId: sessionId,
-        companyId,
-        studentDecision: studentPasses ? 'pass' : 'fail',
-        correct: isCorrect,
-        mistakeType,
-        attemptNumber,
-        cashBalance: newCashBalance,
-      },
-    });
+    await prisma.$transaction([
+      // Persist new cash balance
+      prisma.portfolioCash.update({
+        where: { userId: user.sub },
+        data: { cashBalance: newCashBalance },
+      }),
+      // Keep session audit trail
+      prisma.simulatorSession.create({
+        data: {
+          userId: user.sub,
+          gameSessionId: sessionId,
+          companyId,
+          studentDecision: studentPasses ? 'pass' : 'fail',
+          correct: isCorrect,
+          mistakeType,
+          attemptNumber,
+          cashBalance: newCashBalance,
+        },
+      }),
+    ]);
 
     type AnswerResponse = {
       correct: boolean;
