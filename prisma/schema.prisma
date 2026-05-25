@@ -38,18 +38,23 @@ model User {
   lessonProgress    LessonProgress[]
   quizAttempts      QuizAttempt[]
   simulatorSessions SimulatorSession[]
+  portfolioCash     PortfolioCash?
+  portfolioHoldings PortfolioHolding[]
 
   @@map("users")
 }
 
 model Class {
-  id                String   @id @default(cuid())
-  teacherId         String   @unique
-  teacher           User     @relation("TeacherClass", fields: [teacherId], references: [id])
-  classCode         String   @unique
+  id                String    @id @default(cuid())
+  teacherId         String    @unique
+  teacher           User      @relation("TeacherClass", fields: [teacherId], references: [id])
+  classCode         String    @unique
   name              String
-  simulatorUnlocked Boolean  @default(false)
-  createdAt         DateTime @default(now())
+  simulatorUnlocked Boolean   @default(false)
+  marketPaused      Boolean   @default(true)
+  marketEnded       Boolean   @default(false)
+  marketEndedAt     DateTime?
+  createdAt         DateTime  @default(now())
 
   memberships ClassMembership[]
   lessonLocks ClassLessonLock[]
@@ -112,7 +117,7 @@ model SimulatorSession {
   correct         Boolean
   mistakeType     Int?
   attemptNumber   Int
-  cashBalance     Float?  @map("profitPct")
+  cashBalance     Float?   @map("profitPct")
   createdAt       DateTime @default(now())
 
   @@map("simulator_sessions")
@@ -126,4 +131,44 @@ model ClubSignup {
   createdAt DateTime @default(now())
 
   @@map("club_signups")
+}
+
+model PortfolioCash {
+  userId      String   @id
+  user        User     @relation(fields: [userId], references: [id])
+  cashBalance Float    @default(500)
+  lastUpdated DateTime @updatedAt
+
+  @@map("portfolio_cash")
+}
+
+model PortfolioHolding {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  companyId   String
+  shares      Int
+  averageCost Float
+  acquiredAt  DateTime @default(now())
+
+  @@unique([userId, companyId])
+  @@map("portfolio_holdings")
+}
+
+model CompanyPrice {
+  companyId    String   @id
+  currentPrice Float
+  lastUpdated  DateTime @updatedAt
+
+  @@map("company_prices")
+}
+
+model NewsEvent {
+  id                String   @id @default(cuid())
+  headline          String
+  body              String
+  affectedCompanies Json
+  createdAt         DateTime @default(now())
+
+  @@map("news_events")
 }
