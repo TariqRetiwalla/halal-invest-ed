@@ -78,7 +78,7 @@ export default function RegisterPage() {
           <div className="mb-8 text-center">
             <h1 className="text-2xl font-bold text-[#e8eeff]">Create your account</h1>
             <p className="mt-2 text-sm text-[#8aabcc]">
-              Join thousands of students learning halal investing.
+              Start learning for free — it takes 30 seconds.
             </p>
           </div>
 

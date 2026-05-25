@@ -285,7 +285,7 @@ export default function StartAClubPage() {
               <ul className="space-y-3 list-none m-0 p-0">
                 {[
                   'A device with a browser (phone, tablet, or computer)',
-                  'A free Halal Invest Ed account (or the simulator can be used without an account for a demo)',
+                  'A free Halal Invest Ed account — registration takes 30 seconds at halalinvested.com/auth/register',
                   'For the trading game: a free MarketWatch Virtual Stock Exchange account',
                   'No prior knowledge needed — everything is explained step by step',
                 ].map((item) => (

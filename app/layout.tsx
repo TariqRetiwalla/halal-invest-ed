@@ -18,6 +18,19 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Halal Invest Ed",
   description: "Learn to invest the halal way — a 5-lesson Islamic finance curriculum for young people.",
+  openGraph: {
+    title: "Halal Invest Ed — Learn to invest the halal way",
+    description:
+      "A free Islamic finance curriculum for young people aged 12 and up. Five lessons, interactive quizzes, and a halal stock screening simulator.",
+    type: "website",
+    siteName: "Halal Invest Ed",
+  },
+  twitter: {
+    card: "summary",
+    title: "Halal Invest Ed — Learn to invest the halal way",
+    description:
+      "A free Islamic finance curriculum for young people aged 12 and up. Five lessons, quizzes, and a halal stock screening simulator.",
+  },
 };
 
 export default function RootLayout({
