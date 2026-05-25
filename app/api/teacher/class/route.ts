@@ -60,6 +60,8 @@ export const GET = withTeacher(async (req: NextRequest, { user }) => {
         classCode: classData.classCode,
         name: classData.name,
         simulatorUnlocked: classData.simulatorUnlocked,
+        marketPaused: classData.marketPaused,
+        marketEnded: classData.marketEnded,
       },
       lessonLocks: classData.lessonLocks.map(({ lessonNumber, isLocked }) => ({
         lessonNumber,

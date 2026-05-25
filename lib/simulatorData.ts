@@ -7,6 +7,7 @@ export interface SimulatorCompany {
   id: string;
   name: string;
   industry: string;
+  sector: string;
   description: string;
   mainIncomeSource: string;
   interestIncomeLevel: InterestLevel;
@@ -42,6 +43,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'aquapure-tech',
     name: 'AquaPure Technologies',
     industry: 'Water Purification',
+    sector: 'energy',
     description:
       'AquaPure builds clean-water filtration systems for homes and schools in developing countries. The company sells hardware and charges a monthly maintenance subscription.',
     mainIncomeSource: 'Water filter hardware sales and subscriptions',
@@ -65,6 +67,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'solarpath-energy',
     name: 'SolarPath Energy',
     industry: 'Renewable Energy',
+    sector: 'energy',
     description:
       'SolarPath installs solar panels on rooftops and community buildings, then sells the electricity produced back to households and small businesses.',
     mainIncomeSource: 'Electricity sales from solar installations',
@@ -88,6 +91,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'meddiag-systems',
     name: 'MedDiag Systems',
     industry: 'Healthcare Diagnostics',
+    sector: 'healthcare',
     description:
       'MedDiag makes portable diagnostic devices that help doctors in rural clinics detect diseases early without needing a full hospital lab.',
     mainIncomeSource: 'Medical device sales to hospitals and clinics',
@@ -111,6 +115,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'learnly-edu',
     name: 'Learnly Education',
     industry: 'Online Education',
+    sector: 'technology',
     description:
       'Learnly runs an online learning platform for students aged 10-18, offering video lessons, quizzes, and live tutoring in maths, science, and languages.',
     mainIncomeSource: 'Monthly student subscriptions',
@@ -134,6 +139,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'greenfields-organic',
     name: 'Greenfields Organic',
     industry: 'Organic Food Production',
+    sector: 'food',
     description:
       'Greenfields grows and packages certified organic vegetables and fruits, selling them to supermarkets and directly to families through a weekly delivery box service.',
     mainIncomeSource: 'Organic produce sales to retailers and direct consumers',
@@ -157,6 +163,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'shieldwall-cyber',
     name: 'ShieldWall Cybersecurity',
     industry: 'Cybersecurity Software',
+    sector: 'technology',
     description:
       'ShieldWall builds software that protects companies and schools from hackers and data theft, charging businesses a yearly licence fee to use their security tools.',
     mainIncomeSource: 'Annual software licence fees',
@@ -180,6 +187,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'terrablock-build',
     name: 'TerraBlock Sustainable Construction',
     industry: 'Sustainable Construction',
+    sector: 'construction',
     description:
       'TerraBlock builds eco-friendly homes and offices using recycled materials and energy-efficient designs, selling completed buildings and construction management services.',
     mainIncomeSource: 'Construction contracts and property sales',
@@ -203,6 +211,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'zamzam-eats',
     name: 'ZamZam Eats',
     industry: 'Halal Restaurant Chain',
+    sector: 'food',
     description:
       'ZamZam Eats is a fast-growing halal-certified restaurant chain serving Middle Eastern and South Asian food across 120 locations. All ingredients are fully halal-certified.',
     mainIncomeSource: 'Restaurant food and beverage sales',
@@ -226,6 +235,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'modestthread-apparel',
     name: 'ModestThread Apparel',
     industry: 'Ethical Clothing',
+    sector: 'retail',
     description:
       'ModestThread designs and sells ethical, modest clothing for young adults, sourcing all fabrics from fair-trade suppliers and using sustainable manufacturing.',
     mainIncomeSource: 'Online and in-store clothing sales',
@@ -249,6 +259,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'swiftdeliver-logistics',
     name: 'SwiftDeliver Logistics',
     industry: 'Last-Mile Delivery',
+    sector: 'logistics',
     description:
       'SwiftDeliver runs a last-mile parcel delivery service for online retailers, using an app-based network of local couriers to deliver packages within two hours.',
     mainIncomeSource: 'Delivery fees charged to retailers and consumers',
@@ -272,6 +283,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'brainwave-ai',
     name: 'Brainwave Educational AI',
     industry: 'Educational AI Tools',
+    sector: 'technology',
     description:
       'Brainwave builds AI-powered tutoring tools that adapt to each student\'s learning pace, helping teachers in under-resourced schools provide personalised support.',
     mainIncomeSource: 'School district and government licence contracts',
@@ -295,6 +307,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'ecobrick-materials',
     name: 'EcoBrick Building Materials',
     industry: 'Eco-Friendly Building Materials',
+    sector: 'construction',
     description:
       'EcoBrick manufactures low-carbon bricks and insulation panels made from recycled industrial waste, selling to construction companies building green-certified buildings.',
     mainIncomeSource: 'Sales of eco-friendly bricks and insulation products',
@@ -318,6 +331,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'caredoor-homehealth',
     name: 'CareDoor Home Healthcare',
     industry: 'Home Healthcare Services',
+    sector: 'healthcare',
     description:
       'CareDoor connects trained nurses and caregivers with elderly patients who need daily support at home, billing families and insurance plans for care hours provided.',
     mainIncomeSource: 'Care hour fees from families and insurance plans',
@@ -341,6 +355,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'appforge-mobile',
     name: 'AppForge Mobile Development',
     industry: 'Mobile App Development',
+    sector: 'technology',
     description:
       'AppForge is a software studio that builds mobile apps for businesses — things like booking systems, productivity tools, and customer apps — charging project fees and retainers.',
     mainIncomeSource: 'App development project fees and monthly retainers',
@@ -364,6 +379,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'vitaresearch-pharma',
     name: 'VitaResearch Pharmaceuticals',
     industry: 'Pharmaceutical Research',
+    sector: 'healthcare',
     description:
       'VitaResearch develops new medicines for common conditions like diabetes, asthma, and high blood pressure, selling its approved drugs to hospitals and pharmacies worldwide.',
     mainIncomeSource: 'Drug sales to hospitals, pharmacies, and health systems',
@@ -390,6 +406,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'golden-brew',
     name: 'Golden Brew Co.',
     industry: 'Alcohol — Beer Brewing',
+    sector: 'food',
     description:
       'Golden Brew is one of the largest beer manufacturers in the country, producing over 30 brands of beer and lager sold in supermarkets, pubs, and restaurants.',
     mainIncomeSource: 'Beer and lager sales',
@@ -414,6 +431,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'jackpot-palace',
     name: 'Jackpot Palace Group',
     industry: 'Gambling — Casinos',
+    sector: 'entertainment',
     description:
       'Jackpot Palace operates a chain of 45 casinos across the country, offering slot machines, poker tables, and sports betting lounges to millions of customers.',
     mainIncomeSource: 'Casino gaming and slot machine revenue',
@@ -438,6 +456,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'cloudpuff-tobacco',
     name: 'CloudPuff Tobacco',
     industry: 'Tobacco Manufacturing',
+    sector: 'consumer',
     description:
       'CloudPuff is a major cigarette and tobacco manufacturer that sells its products in over 60 countries through supermarkets, petrol stations, and duty-free shops.',
     mainIncomeSource: 'Cigarette and tobacco product sales',
@@ -462,6 +481,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'velvet-stream',
     name: 'Velvet Stream Entertainment',
     industry: 'Adult Entertainment',
+    sector: 'entertainment',
     description:
       'Velvet Stream operates a subscription-based adult entertainment streaming platform with millions of paying subscribers worldwide.',
     mainIncomeSource: 'Adult content subscriptions',
@@ -486,6 +506,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'pigprime-foods',
     name: 'PigPrime Foods',
     industry: 'Pork Processing',
+    sector: 'food',
     description:
       'PigPrime processes and distributes pork products — including ham, bacon, sausages, and lard — to supermarkets, restaurants, and food manufacturers across the country.',
     mainIncomeSource: 'Pork product processing and wholesale distribution',
@@ -510,6 +531,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'ironshield-arms',
     name: 'IronShield Arms Manufacturing',
     industry: 'Weapons Manufacturing',
+    sector: 'defense',
     description:
       'IronShield manufactures assault rifles, artillery systems, and military-grade explosives, selling primarily to national governments and private security contractors.',
     mainIncomeSource: 'Military weapons and munitions sales',
@@ -534,6 +556,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'betzone-sports',
     name: 'BetZone Sports Betting',
     industry: 'Online Sports Betting',
+    sector: 'entertainment',
     description:
       'BetZone runs an online platform where users can bet real money on sports events — from football and cricket to horse racing — using their phone or computer.',
     mainIncomeSource: 'Sports betting margin revenue from customer wagers',
@@ -558,6 +581,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'vinoroute-wine',
     name: 'VinoRoute Wine Imports',
     industry: 'Alcohol — Wine Retail',
+    sector: 'food',
     description:
       'VinoRoute imports premium wines from France, Italy, and Spain, selling them through its chain of 80 specialist wine shops and a home-delivery subscription service.',
     mainIncomeSource: 'Wine sales through retail shops and subscriptions',
@@ -582,6 +606,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'firstcredit-bank',
     name: 'FirstCredit Commercial Bank',
     industry: 'Conventional Banking',
+    sector: 'finance',
     description:
       'FirstCredit is a national commercial bank that takes deposits from customers and lends money to individuals and businesses, charging interest on all loans.',
     mainIncomeSource: 'Interest income on loans and mortgages',
@@ -606,6 +631,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'luckystar-lottery',
     name: 'LuckyStar National Lottery',
     industry: 'Gambling — Lottery',
+    sector: 'entertainment',
     description:
       'LuckyStar operates the national lottery, selling scratch cards and weekly draw tickets in thousands of shops and online, with jackpots of up to $50 million.',
     mainIncomeSource: 'Lottery ticket sales',
@@ -633,6 +659,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'centrapark-mall',
     name: 'CentraPark Developments',
     industry: 'Commercial Property Development',
+    sector: 'construction',
     description:
       'CentraPark builds and manages large shopping malls and commercial properties, earning money from rent charged to retailers and office tenants.',
     mainIncomeSource: 'Rental income from commercial properties and malls',
@@ -657,6 +684,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'skybudget-airlines',
     name: 'SkyBudget Airlines',
     industry: 'Budget Aviation',
+    sector: 'logistics',
     description:
       'SkyBudget is a low-cost airline serving 120 routes across Europe and the Middle East, selling cheap tickets and charging fees for luggage, seats, and in-flight meals.',
     mainIncomeSource: 'Passenger ticket and ancillary fee revenue',
@@ -681,6 +709,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'grandlux-hotels',
     name: 'GrandLux Hotel Group',
     industry: 'Luxury Hotels',
+    sector: 'hospitality',
     description:
       'GrandLux owns and operates a chain of 60 five-star hotels in major cities worldwide, offering premium rooms, conference facilities, and spa services.',
     mainIncomeSource: 'Hotel room bookings and hospitality services',
@@ -705,6 +734,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'roadspan-infra',
     name: 'RoadSpan Infrastructure',
     industry: 'Road Construction',
+    sector: 'construction',
     description:
       'RoadSpan designs and builds major roads, bridges, and tunnels under long-term government contracts, earning revenue as construction milestones are completed.',
     mainIncomeSource: 'Government infrastructure construction contracts',
@@ -729,6 +759,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'voltrise-ev',
     name: 'VoltRise Electric Vehicles',
     industry: 'Electric Vehicle Manufacturing',
+    sector: 'technology',
     description:
       'VoltRise designs and manufactures electric cars and vans, selling them to consumers and fleet operators across North America and Europe.',
     mainIncomeSource: 'Electric vehicle sales to consumers and businesses',
@@ -753,6 +784,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'megamart-retail',
     name: 'MegaMart Retail Group',
     industry: 'Major Retail Chain',
+    sector: 'retail',
     description:
       'MegaMart operates 300 large retail stores selling groceries, electronics, clothing, and home goods at competitive prices to millions of shoppers each week.',
     mainIncomeSource: 'Retail product sales across store network',
@@ -777,6 +809,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'streamflix-video',
     name: 'StreamFlix Video Platform',
     industry: 'Video Streaming',
+    sector: 'technology',
     description:
       'StreamFlix is a subscription-based video streaming service offering movies, TV shows, and original content to 80 million subscribers worldwide.',
     mainIncomeSource: 'Monthly subscriber fees',
@@ -801,6 +834,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'netwave-telecom',
     name: 'NetWave Telecoms',
     industry: 'Telecommunications',
+    sector: 'technology',
     description:
       'NetWave is a national telecoms company that runs mobile phone networks, home broadband, and fibre internet services for millions of residential and business customers.',
     mainIncomeSource: 'Mobile, broadband, and fibre subscription revenue',
@@ -828,6 +862,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'payswift-fintech',
     name: 'PaySwift Payment Processing',
     industry: 'Fintech — Payment Processing',
+    sector: 'finance',
     description:
       'PaySwift processes card payments for thousands of online and offline retailers, but also earns significant income by lending out the cash it holds between transactions.',
     mainIncomeSource: 'Payment processing fees plus interest earned on float',
@@ -852,6 +887,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'equiplease-rental',
     name: 'EquiLease Equipment Rentals',
     industry: 'Equipment Leasing',
+    sector: 'finance',
     description:
       'EquiLease provides industrial machinery and equipment to construction companies on multi-year lease agreements, earning a return that includes both rental and interest-equivalent charges built into the lease price.',
     mainIncomeSource: 'Equipment lease payments including interest components',
@@ -876,6 +912,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'propreit-trust',
     name: 'PropREIT Property Trust',
     industry: 'Property Investment Trust (REIT)',
+    sector: 'finance',
     description:
       'PropREIT is a real estate investment trust that owns and rents out office buildings and warehouses, but also holds a large portfolio of corporate bonds that pay regular interest.',
     mainIncomeSource: 'Rental income plus interest from bond portfolio',
@@ -900,6 +937,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'treasurycorp-mgmt',
     name: 'TreasuryCorp Management',
     industry: 'Corporate Treasury Management',
+    sector: 'finance',
     description:
       'TreasuryCorp manages cash and short-term investments for large companies, placing their money in interest-bearing deposits and bonds to maximise returns.',
     mainIncomeSource: 'Fees from treasury management plus interest on managed assets',
@@ -924,6 +962,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'invoiceflex-factoring',
     name: 'InvoiceFlex Factoring',
     industry: 'Invoice Factoring',
+    sector: 'finance',
     description:
       'InvoiceFlex buys unpaid invoices from small businesses at a discount, then collects the full amount from customers — effectively charging an interest-equivalent fee for advancing the cash early.',
     mainIncomeSource: 'Discount fees on purchased invoices (interest equivalent)',
@@ -951,6 +990,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'pixelquest-games',
     name: 'PixelQuest Game Studio',
     industry: 'Video Game Development',
+    sector: 'technology',
     description:
       'PixelQuest creates and sells action-adventure and puzzle video games for consoles and mobile phones. All games are sold for a one-time purchase or subscription — no real-money gambling.',
     mainIncomeSource: 'Game sales and in-app purchase revenue (no real-money bets)',
@@ -974,6 +1014,7 @@ export const COMPANIES: SimulatorCompany[] = [
     id: 'helix-pharma',
     name: 'Helix Pharmaceutical Group',
     industry: 'Pharmaceutical Research',
+    sector: 'healthcare',
     description:
       'Helix researches and manufactures medicines for conditions like cancer, heart disease, and infections. All products are for general health — no alcohol-based formulations or haram inputs.',
     mainIncomeSource: 'Prescription medicine sales to hospitals and pharmacies',
@@ -1016,3 +1057,13 @@ export function getPublicCompanies(): PublicCompany[] {
     })
   );
 }
+
+// Groups company IDs by sector for news event generation
+export const SECTOR_MAP: Record<string, string[]> = COMPANIES.reduce(
+  (acc, c) => {
+    if (!acc[c.sector]) acc[c.sector] = [];
+    acc[c.sector].push(c.id);
+    return acc;
+  },
+  {} as Record<string, string[]>
+);
