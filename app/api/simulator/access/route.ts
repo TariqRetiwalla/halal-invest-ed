@@ -32,7 +32,7 @@ export const GET = withAuth(async (req: NextRequest, { user }) => {
       lessonsComplete,
       totalLessons,
       reason: 'lessons_incomplete',
-      marketEnded: false,
+      marketEnded,
     });
   } catch (error) {
     if (process.env.NODE_ENV !== 'production') console.error('[GET /api/simulator/access]', error);
