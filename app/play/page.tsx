@@ -386,7 +386,7 @@ function PlayPage() {
 
   // ── Step 2: init simulator when accessible ─────────────────────────────────
   useEffect(() => {
-    if (!accessible) return;
+    if (!accessible || marketEnded) return;
 
     let cancelled = false;
 
