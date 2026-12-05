@@ -104,7 +104,8 @@ jobs:
           ./gitleaks git --no-banner --redact=100 --log-opts="$GITHUB_SHA" "$GITHUB_WORKSPACE"
 
   acceptance:
-    name: Phase 0 acceptance
+    # Branch protection requires only the pull_request merge-result context.
+    name: ${{ github.event_name == 'pull_request' && 'Phase 0 acceptance' || github.ref == 'refs/heads/main' && 'Phase 0 main smoke' || 'Phase 0 candidate checks' }}
     if: always()
     needs: [checks, secrets]
     runs-on: ubuntu-24.04
