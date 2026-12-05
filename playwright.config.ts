@@ -14,7 +14,7 @@ export default defineConfig({
   metadata: { candidateSha: sha },
   reporter: [['list'], ['html', { outputFolder: `playwright-report/${sha}/${run}`, open: 'never' }]],
   outputDir: `test-results/${sha}/${run}/artifacts`,
-  use: { baseURL, trace: 'on', screenshot: 'only-on-failure' },
+  use: { baseURL, channel: 'chromium', trace: 'on', screenshot: 'only-on-failure' },
   webServer: {
     command: 'npm start -- --hostname 127.0.0.1 --port 34063',
     url: baseURL + '/auth/login',
