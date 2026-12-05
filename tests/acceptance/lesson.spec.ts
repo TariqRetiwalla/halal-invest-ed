@@ -7,10 +7,11 @@ test('synthetic learner retries sign-in, reads the unlocked lesson and retains a
   const password = page.getByLabel('Password', { exact: true });
   await password.fill('incorrect-fixture');
   await password.press('Enter');
-  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.locator('form').getByRole('button', {name: 'Log in'})).toBeEnabled();
+  await expect(page.getByRole('alert').filter({hasText: 'Invalid credentials'})).toBeVisible();
   await password.fill('FixtureOnly123!');
   await password.press('Enter');
-  await expect(page).toHaveURL(/\/learn$/);
+  await expect(page).toHaveURL(url => url.pathname === '/learn');
   const start = page.getByRole('link', {name: 'Start', exact: true});
   await expect(start).toHaveAttribute('href', '/learn/1');
   await expect(page.getByText('0 of 7 lessons complete')).toBeVisible();
