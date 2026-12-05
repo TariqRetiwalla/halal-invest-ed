@@ -1,7 +1,8 @@
 import { devices } from '@playwright/test';
 import { resolve } from 'node:path';
 
-export function playwrightOptions(sha, run) {
+export function playwrightOptions(sha, projects) {
+  const run = projects.join('-');
   const baseURL = 'http://127.0.0.1:34063';
   return {
     testDir: resolve('tests/acceptance'),
@@ -9,7 +10,11 @@ export function playwrightOptions(sha, run) {
     retries: 0,
     workers: 1,
     metadata: { candidateSha: sha },
-    reporter: [['list'], ['html', { outputFolder: resolve('playwright-report', sha, run), open: 'never' }]],
+    reporter: [
+      [resolve('tests/required-scenarios.mjs'), { projects }],
+      ['list'],
+      ['html', { outputFolder: resolve('playwright-report', sha, run), open: 'never' }],
+    ],
     outputDir: resolve('test-results', sha, run, 'artifacts'),
     use: { baseURL, channel: 'chromium', trace: 'on', screenshot: 'only-on-failure' },
     webServer: {
