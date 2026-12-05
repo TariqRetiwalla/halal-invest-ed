@@ -9,3 +9,9 @@ export function requireDisposableTarget(env) {
     throw new Error('Acceptance requires the dedicated local synthetic harness database.');
   }
 }
+
+export function requireSafeStartup(scripts) {
+  if (scripts.start !== 'next start' || scripts.prestart !== undefined || scripts.poststart !== undefined) {
+    throw new Error('Application startup must only run next start. Run migrations separately.');
+  }
+}
