@@ -7,6 +7,7 @@ on:
     branches: ['**']
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -41,6 +42,9 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           echo "Testing $GITHUB_SHA ($GITHUB_EVENT_NAME)"
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            jq -c '{action, previous_base: .changes.base.ref.from, base: .pull_request.base.ref}' "$GITHUB_EVENT_PATH"
+          fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
