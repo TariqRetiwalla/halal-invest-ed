@@ -92,7 +92,7 @@ export default function LoginPage() {
                 className={`w-full rounded-lg border px-4 py-2.5 text-sm text-learning-strong placeholder-learning-muted focus:outline-none focus:ring-2 focus:ring-learning-accent focus:border-learning-accent transition ${
                   fieldErrors.usernameOrEmail
                     ? 'border-[#8b2a2a] bg-[#1a0a0a]'
-                    : 'border-learning-border bg-learning-page'
+                    : 'border-learning-control-border bg-learning-page'
                 }`}
                 placeholder="Your username or email"
               />
@@ -117,7 +117,7 @@ export default function LoginPage() {
                 aria-describedby={fieldErrors.password ? 'password-error' : undefined}
                 aria-invalid={!!fieldErrors.password}
                 className={`w-full rounded-lg border px-4 py-2.5 text-sm text-learning-strong placeholder-learning-muted focus:outline-none focus:ring-2 focus:ring-learning-accent focus:border-learning-accent transition ${
-                  fieldErrors.password ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-border bg-learning-page'
+                  fieldErrors.password ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-control-border bg-learning-page'
                 }`}
                 placeholder="Your password"
               />
