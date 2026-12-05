@@ -63,12 +63,12 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
       <div>
         {/* Score banner */}
         <div
-          className="rounded-2xl bg-[#2a2010] border border-[#c9a84c] p-5 mb-8 text-center"
+          className="rounded-2xl bg-learning-tint border border-learning-accent p-5 mb-8 text-center"
         >
-          <p className="text-2xl font-bold text-[#f0d98a] mb-1">
+          <p className="text-2xl font-bold text-learning-highlight mb-1">
             {score}%
           </p>
-          <p className="text-sm text-[#8aabcc]">
+          <p className="text-sm text-learning-body">
             You got {correctCount} out of {questions.length} questions right.
           </p>
         </div>
@@ -80,14 +80,14 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
             const isCorrect = fb?.correct ?? false;
 
             return (
-              <div key={q.id} className="rounded-2xl border border-[#2d4f8a] bg-[#162550] p-5">
-                <p className="text-sm font-semibold text-[#e8eeff] mb-3">{q.question}</p>
+              <div key={q.id} className="rounded-2xl border border-learning-border bg-learning-card p-5">
+                <p className="text-sm font-semibold text-learning-strong mb-3">{q.question}</p>
 
                 <div className="space-y-2 mb-4">
                   {q.options.map((opt) => {
                     const wasSelected = selected[q.id] === opt.id;
-                    let borderClass = 'border-[#2d4f8a] bg-[#0f1f3d]';
-                    let textClass = 'text-[#8aabcc]';
+                    let borderClass = 'border-learning-border bg-learning-page';
+                    let textClass = 'text-learning-body';
 
                     if (wasSelected && isCorrect) {
                       borderClass = 'border-[#2a7a4b] bg-[#0a2010]';
@@ -123,7 +123,7 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
 
                 {fb?.explanation && (
                   <div className={`rounded-xl px-4 py-3 text-sm ${isCorrect ? 'bg-[#0a2010] border border-[#2a7a4b] text-[#4aad70]' : 'bg-[#1a0808] border border-[#8b2a2a] text-[#f08080]'}`}>
-                    <p className="text-[#8aabcc]">{fb.explanation}</p>
+                    <p className="text-learning-body">{fb.explanation}</p>
                   </div>
                 )}
               </div>
@@ -133,7 +133,7 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
 
         <button
           onClick={() => onComplete(score)}
-          className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-semibold bg-[#c9a84c] text-[#0f1f3d] hover:bg-[#b5923a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f1f3d]"
+          className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-semibold bg-learning-accent text-learning-page hover:bg-learning-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-learning-accent focus-visible:ring-offset-2 focus-visible:ring-offset-learning-page"
         >
           Continue
         </button>
@@ -146,8 +146,8 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
       <div className="space-y-8 mb-8">
         {questions.map((q, qIndex) => (
           <fieldset key={q.id}>
-            <legend className="text-sm font-semibold text-[#e8eeff] mb-3">
-              <span className="text-[#4a6a9a] font-normal mr-1">Q{qIndex + 1}.</span>
+            <legend className="text-sm font-semibold text-learning-strong mb-3">
+              <span className="text-learning-muted font-normal mr-1">Q{qIndex + 1}.</span>
               {q.question}
             </legend>
 
@@ -159,8 +159,8 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
                     key={opt.id}
                     className={`flex items-center gap-3 rounded-xl border px-4 py-3 cursor-pointer transition-all duration-200 ease-out ${
                       isSelected
-                        ? 'border-[#c9a84c] bg-[#2a2010] text-[#f0d98a]'
-                        : 'border-[#2d4f8a] bg-[#0f1f3d] text-[#8aabcc] hover:border-[#c9a84c] hover:text-[#e8eeff]'
+                        ? 'border-learning-accent bg-learning-tint text-learning-highlight'
+                        : 'border-learning-border bg-learning-page text-learning-body hover:border-learning-accent hover:text-learning-strong'
                     }`}
                   >
                     <input
@@ -174,15 +174,15 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
                     />
                     <span
                       className={`flex-shrink-0 w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all duration-200 ease-out ${
-                        isSelected ? 'border-[#c9a84c] bg-[#c9a84c]' : 'border-[#2d4f8a]'
+                        isSelected ? 'border-learning-accent bg-learning-accent' : 'border-learning-border'
                       }`}
                       aria-hidden="true"
                     >
                       {isSelected && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0f1f3d]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-learning-page" />
                       )}
                     </span>
-                    <span className={`text-sm ${isSelected ? 'text-[#f0d98a] font-medium' : 'text-[#8aabcc]'}`}>
+                    <span className={`text-sm ${isSelected ? 'text-learning-highlight font-medium' : 'text-learning-body'}`}>
                       {opt.text}
                     </span>
                   </label>
@@ -197,17 +197,17 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
         onClick={handleSubmit}
         disabled={!allAnswered || submitState === 'submitting'}
         aria-disabled={!allAnswered}
-        className={`w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f1f3d] ${
+        className={`w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-learning-accent focus-visible:ring-offset-2 focus-visible:ring-offset-learning-page ${
           allAnswered
-            ? 'bg-[#c9a84c] text-[#0f1f3d] hover:bg-[#b5923a]'
-            : 'bg-[#162550] text-[#4a6a9a] opacity-40 cursor-not-allowed'
+            ? 'bg-learning-accent text-learning-page hover:bg-learning-hover'
+            : 'bg-learning-card text-learning-muted opacity-40 cursor-not-allowed'
         }`}
       >
         {submitState === 'submitting' ? 'Checking your answers…' : 'Submit answers'}
       </button>
 
       {!allAnswered && (
-        <p className="mt-2 text-xs text-[#4a6a9a]">Answer all questions to submit.</p>
+        <p className="mt-2 text-xs text-learning-muted">Answer all questions to submit.</p>
       )}
     </div>
   );

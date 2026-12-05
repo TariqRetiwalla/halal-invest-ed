@@ -662,8 +662,8 @@ export default function LessonPage() {
   if (!isValidId) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center">
-        <p className="text-[#8aabcc] text-sm mb-4">That lesson doesn't exist.</p>
-        <Link href="/learn" className="text-[#c9a84c] text-sm font-medium underline hover:text-[#f0d98a]">
+        <p className="text-learning-body text-sm mb-4">That lesson doesn't exist.</p>
+        <Link href="/learn" className="text-learning-accent text-sm font-medium underline hover:text-learning-highlight">
           Back to all lessons
         </Link>
       </div>
@@ -674,11 +674,11 @@ export default function LessonPage() {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
         <div className="animate-pulse space-y-4">
-          <div className="h-4 bg-[#162550] rounded w-24" />
-          <div className="h-8 bg-[#162550] rounded w-2/3" />
-          <div className="h-4 bg-[#162550] rounded w-full" />
-          <div className="h-4 bg-[#162550] rounded w-5/6" />
-          <div className="h-4 bg-[#162550] rounded w-full" />
+          <div className="h-4 bg-learning-card rounded w-24" />
+          <div className="h-8 bg-learning-card rounded w-2/3" />
+          <div className="h-4 bg-learning-card rounded w-full" />
+          <div className="h-4 bg-learning-card rounded w-5/6" />
+          <div className="h-4 bg-learning-card rounded w-full" />
         </div>
       </div>
     );
@@ -689,18 +689,18 @@ export default function LessonPage() {
   if (thisLesson && !thisLesson.accessible) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 text-center">
-        <div className="w-12 h-12 rounded-full bg-[#162550] border border-[#2d4f8a] flex items-center justify-center mx-auto mb-4">
-          <svg className="w-6 h-6 text-[#c9a84c]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+        <div className="w-12 h-12 rounded-full bg-learning-card border border-learning-border flex items-center justify-center mx-auto mb-4">
+          <svg className="w-6 h-6 text-learning-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
         </div>
-        <h1 className="text-xl font-bold text-[#e8eeff] mb-2">This lesson is locked</h1>
-        <p className="text-sm text-[#8aabcc] mb-6">
+        <h1 className="text-xl font-bold text-learning-strong mb-2">This lesson is locked</h1>
+        <p className="text-sm text-learning-body mb-6">
           Complete the previous lesson and its quiz to unlock this one.
         </p>
         <Link
           href="/learn"
-          className="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium bg-[#c9a84c] text-[#0f1f3d] hover:bg-[#b5923a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f1f3d]"
+          className="inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium bg-learning-accent text-learning-page hover:bg-learning-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-learning-accent focus-visible:ring-offset-2 focus-visible:ring-offset-learning-page"
         >
           Back to all lessons
         </Link>
@@ -718,7 +718,7 @@ export default function LessonPage() {
       {/* Back link */}
       <Link
         href="/learn"
-        className="inline-flex items-center gap-1.5 text-sm text-[#8aabcc] hover:text-[#c9a84c] mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] rounded transition-colors"
+        className="inline-flex items-center gap-1.5 text-sm text-learning-body hover:text-learning-accent mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-learning-accent rounded transition-colors"
       >
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -728,26 +728,26 @@ export default function LessonPage() {
 
       {/* Lesson header */}
       <div className="mb-8">
-        <span className="inline-block text-xs font-semibold text-[#8aabcc] bg-[#2d4f8a] rounded-full px-3 py-1 mb-3">
+        <span className="inline-block text-xs font-semibold text-learning-body bg-learning-border rounded-full px-3 py-1 mb-3">
           Lesson {lessonNumber}
         </span>
-        <h1 className="text-2xl sm:text-3xl font-bold text-[#e8eeff] leading-snug">{title}</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold text-learning-strong leading-snug">{title}</h1>
       </div>
 
       {/* Disclaimer */}
-      <div className="mb-6 bg-[#2a2010] border border-[#c9a84c] rounded-xl px-4 py-2.5 text-xs text-[#f0d98a]">
+      <div className="mb-6 bg-learning-tint border border-learning-accent rounded-xl px-4 py-2.5 text-xs text-learning-highlight">
         Educational content only. Not certified Shariah advice. Always consult a qualified scholar for personal financial decisions.
       </div>
 
       {/* Lesson content */}
-      <div className="lesson-prose bg-[#162550] border border-[#2d4f8a] rounded-2xl p-6 mb-12">
+      <div className="lesson-prose bg-learning-card border border-learning-border rounded-2xl p-6 mb-12">
         <LessonContent />
       </div>
 
       {/* Quiz */}
-      <div className="border-t border-[#2d4f8a] pt-10">
-        <h2 className="text-xl font-bold text-[#e8eeff] mb-2">Quiz</h2>
-        <p className="text-sm text-[#8aabcc] mb-6">
+      <div className="border-t border-learning-border pt-10">
+        <h2 className="text-xl font-bold text-learning-strong mb-2">Quiz</h2>
+        <p className="text-sm text-learning-body mb-6">
           Answer all questions to complete this lesson.
         </p>
         <QuizEngine lessonNumber={lessonNumber} onComplete={handleQuizComplete} />
@@ -759,7 +759,7 @@ export default function LessonPage() {
           {hasNext && nextLesson?.accessible && lessonNumber < 6 ? (
             <Link
               href={`/learn/${lessonNumber + 1}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-[#c9a84c] text-[#0f1f3d] hover:bg-[#b5923a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f1f3d]"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-learning-accent text-learning-page hover:bg-learning-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-learning-accent focus-visible:ring-offset-2 focus-visible:ring-offset-learning-page"
             >
               Next lesson
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -769,7 +769,7 @@ export default function LessonPage() {
           ) : (
             <Link
               href="/learn"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-medium border border-[#2d4f8a] text-[#8aabcc] hover:border-[#c9a84c] hover:text-[#c9a84c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f1f3d]"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-medium border border-learning-border text-learning-body hover:border-learning-accent hover:text-learning-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-learning-accent focus-visible:ring-offset-2 focus-visible:ring-offset-learning-page"
             >
               Back to lessons
             </Link>
