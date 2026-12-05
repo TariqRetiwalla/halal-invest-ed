@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Halal Invest Ed is an educational platform teaching young Muslims how to evaluate stocks through an Islamic finance lens. It uses a structured 5-lesson curriculum and a gamified halal screening simulator to walk students through the criteria that make an investment permissible or impermissible under Shariah.
+Halal Invest Ed is an educational platform teaching young Muslims how to evaluate stocks through an Islamic finance lens. The historical prototype implements a five-lesson curriculum. Use the current architecture and crosswalk linked from [AGENTS.md](AGENTS.md) for approved scope and implementation gates.
 
 ## Builder Mode
 
@@ -12,10 +12,7 @@ builder_mode: enterprise
 
 https://github.com/TariqRetiwalla/halal-invest-ed
 
-The local git remote is already set. To push:
-```
-git push origin main
-```
+Follow [AGENTS.md](AGENTS.md) for task readiness, isolated branch development, independent pre-PR acceptance, owner UI approval and staging evidence. Direct pushes to main are prohibited.
 
 ## Tech Stack
 
@@ -34,7 +31,7 @@ Platform: Railway
 - Database: Railway managed PostgreSQL
 
 Railway CLI login: `railway login`
-Builder handles deployments themselves — do not auto-deploy.
+Verify provider triggers before merging. Production requires separate explicit owner authorization for the release SHA.
 
 ## Module Agents
 
@@ -46,7 +43,9 @@ Three specialised sub-agents are defined in `.claude/agents/`:
 | simulator-engineer | `simulator-engineer.md` | Halal screening simulator logic, wrong-answer flows, scoring, hard gate |
 | backend-engineer | `backend-engineer.md` | API routes, database schema, auth, class management, lesson progress |
 
-## Key Architectural Decisions
+## Historical prototype behavior
+
+These notes describe the earlier implementation. Apply the December 5 architecture, ADRs and approval gates to new work.
 
 - **All halal screening decisions are enforced server-side** — the simulator must never allow a haram company through. The verdict is never sent to the client before the student answers.
 - **Lesson locking has two layers:** (1) individual completion — Lesson N+1 locked until Lesson N is complete, applies to all users; (2) teacher lock — teacher controls which lessons are visible for the whole class, club students cannot access a lesson even if they completed the prior one unless the teacher has unlocked it.
