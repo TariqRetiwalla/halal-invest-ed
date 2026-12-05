@@ -2,6 +2,8 @@
 // Schedules in-process price and news jobs so Railway needs no external cron.
 
 export async function register() {
+  if (process.env.AMANAH_DB_ENV === 'disposable') return;
+
   if (process.env.NEXT_RUNTIME === 'nodejs') {
     const { updatePrices } = await import('@/lib/jobs/updatePrices');
     const { generateNews } = await import('@/lib/jobs/generateNews');

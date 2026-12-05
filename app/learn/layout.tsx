@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function LearnLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return <div className="learning-page">{children}</div>;
 }
