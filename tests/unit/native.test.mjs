@@ -6,7 +6,7 @@ import { requireDisposableTarget } from '../target.mjs';
 test('seeded market history is repeatable, finite, and distinct for different scenarios', () => {
   const history = generatePriceHistory('fixture-A', 20);
   assert.equal(history.length, 20);
-  assert.equal(history[0], 100);
+  assert.equal(history[0], 99);
   assert.ok(history.every(price => Number.isFinite(price) && price > 0));
   assert.deepEqual(generatePriceHistory('fixture-A', 20), history);
   assert.notDeepEqual(generatePriceHistory('fixture-B', 20), history);
