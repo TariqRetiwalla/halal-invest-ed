@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { PrismaClient } from "@prisma/client";
@@ -7,6 +9,39 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const schema = "prisma/schema.prisma";
 const legacy = "prisma/disposable/legacy.prisma";
 const baseline = "20260523000000_legacy_baseline";
+
+// Each entry describes the model after applying the corresponding SQL migration.
+const checkpoints = [
+  [baseline, legacy],
+  ["20260524092700_sprint_7_portfolio_and_market", "prisma/disposable/sprint-7.prisma"],
+  ["20260525000000_market_columns", schema],
+];
+
+async function prepareLegacyUpgrade(db) {
+  const directories = readdirSync(new URL("./migrations/", import.meta.url), { withFileTypes: true })
+    .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+  if (directories.join(",") !== checkpoints.map(([name]) => name).join(",")) {
+    throw Error("Legacy schema checkpoints need review for this migration set.");
+  }
+  const [history] = await db.$queryRaw`SELECT to_regclass('public._prisma_migrations') IS NOT NULL AS present`;
+  const rows = history.present
+    ? await db.$queryRaw`SELECT migration_name, checksum, finished_at, rolled_back_at
+        FROM public._prisma_migrations ORDER BY started_at, migration_name`
+    : [];
+  if (rows.length > checkpoints.length || rows.some((row, index) => {
+    const [name] = checkpoints[index];
+    const sql = readFileSync(new URL("./migrations/" + name + "/migration.sql", import.meta.url));
+    return row.migration_name !== name || !row.finished_at || row.rolled_back_at !== null ||
+      row.checksum !== createHash("sha256").update(sql).digest("hex");
+  })) {
+    throw Error("Legacy schema migration history differs from a reviewed checkpoint.");
+  }
+  const expectedModel = rows.length ? checkpoints[rows.length - 1][1] : legacy;
+  if (!matches(expectedModel)) {
+    throw Error("Legacy schema differs from the recorded migration checkpoint.");
+  }
+  if (!rows.length) prisma(["migrate", "resolve", "--applied", baseline]);
+}
 
 function checkedTarget() {
   if (process.env.AMANAH_DB_ENV !== "disposable" || !process.env.DATABASE_URL) {
@@ -141,17 +176,7 @@ async function run() {
     if (command === "reset") {
       prisma(["migrate", "reset", "--force", "--skip-generate", "--skip-seed"]);
     } else if (command !== "verify") {
-      if (command === "upgrade-legacy") {
-        const [history] =
-          await db.$queryRaw`SELECT to_regclass('public._prisma_migrations') IS NOT NULL AS present`;
-        if (!history.present) {
-          if (!matches(legacy))
-            throw Error(
-              "Legacy schema differs from reviewed baseline. Stop for migration review.",
-            );
-          prisma(["migrate", "resolve", "--applied", baseline]);
-        }
-      }
+      if (command === "upgrade-legacy") await prepareLegacyUpgrade(db);
       prisma(["migrate", "deploy"]);
     }
     if (!matches(schema))

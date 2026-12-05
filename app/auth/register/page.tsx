@@ -107,7 +107,7 @@ export default function RegisterPage() {
                 aria-describedby={fieldErrors.username ? 'username-error' : undefined}
                 aria-invalid={!!fieldErrors.username}
                 className={`w-full rounded-lg border px-4 py-2.5 text-sm text-learning-strong placeholder-learning-muted focus:outline-none focus:ring-2 focus:ring-learning-accent focus:border-learning-accent transition ${
-                  fieldErrors.username ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-border bg-learning-page'
+                  fieldErrors.username ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-control-border bg-learning-page'
                 }`}
                 placeholder="Choose a username"
               />
@@ -132,7 +132,7 @@ export default function RegisterPage() {
                 aria-describedby={fieldErrors.email ? 'email-error' : undefined}
                 aria-invalid={!!fieldErrors.email}
                 className={`w-full rounded-lg border px-4 py-2.5 text-sm text-learning-strong placeholder-learning-muted focus:outline-none focus:ring-2 focus:ring-learning-accent focus:border-learning-accent transition ${
-                  fieldErrors.email ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-border bg-learning-page'
+                  fieldErrors.email ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-control-border bg-learning-page'
                 }`}
                 placeholder="you@example.com"
               />
@@ -157,7 +157,7 @@ export default function RegisterPage() {
                 aria-describedby={fieldErrors.password ? 'password-error' : 'password-hint'}
                 aria-invalid={!!fieldErrors.password}
                 className={`w-full rounded-lg border px-4 py-2.5 text-sm text-learning-strong placeholder-learning-muted focus:outline-none focus:ring-2 focus:ring-learning-accent focus:border-learning-accent transition ${
-                  fieldErrors.password ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-border bg-learning-page'
+                  fieldErrors.password ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-control-border bg-learning-page'
                 }`}
                 placeholder="At least 8 characters"
               />
@@ -184,7 +184,7 @@ export default function RegisterPage() {
                 aria-describedby={fieldErrors.ageRange ? 'ageRange-error' : undefined}
                 aria-invalid={!!fieldErrors.ageRange}
                 className={`w-full rounded-lg border px-4 py-2.5 text-sm text-learning-strong focus:outline-none focus:ring-2 focus:ring-learning-accent focus:border-learning-accent transition ${
-                  fieldErrors.ageRange ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-border bg-learning-page'
+                  fieldErrors.ageRange ? 'border-[#8b2a2a] bg-[#1a0a0a]' : 'border-learning-control-border bg-learning-page'
                 }`}
               >
                 {AGE_RANGE_OPTIONS.map((opt) => (
@@ -217,7 +217,7 @@ export default function RegisterPage() {
                 autoComplete="off"
                 value={classCode}
                 onChange={(e) => setClassCode(e.target.value)}
-                className="w-full rounded-lg border border-learning-border bg-learning-page px-4 py-2.5 text-sm text-learning-strong placeholder-learning-muted focus:outline-none focus:ring-2 focus:ring-learning-accent focus:border-learning-accent transition"
+                className="w-full rounded-lg border border-learning-control-border bg-learning-page px-4 py-2.5 text-sm text-learning-strong placeholder-learning-muted focus:outline-none focus:ring-2 focus:ring-learning-accent focus:border-learning-accent transition"
                 placeholder="e.g. ABC123"
               />
             </div>

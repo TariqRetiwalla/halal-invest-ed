@@ -40,7 +40,7 @@ mkdirSync(evidence, {recursive: true});
 const configDir = mkdtempSync(join(evidence, 'config-'));
 try {
   const config = join(configDir, 'playwright.config.cjs');
-  writeFileSync(config, 'module.exports = ' + JSON.stringify(playwrightOptions(sha, env.AMANAH_RUN)), {mode: 0o600});
+  writeFileSync(config, 'module.exports = ' + JSON.stringify(playwrightOptions(sha, projects)), {mode: 0o600});
   execFileSync('node_modules/.bin/playwright', ['test', '--config', config, ...projects.map(project => '--project=' + project)], {env, stdio: 'inherit'});
 } finally {
   rmSync(configDir, {recursive: true, force: true});

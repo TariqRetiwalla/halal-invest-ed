@@ -183,6 +183,39 @@ try {
   console.log(
     "B2 passed: drift refused, legacy IDs, membership, original timestamp and counts preserved across retries",
   );
+
+  // Exercise interruptions after resolve and after the first forward migration.
+  const baseline = "20260523000000_legacy_baseline";
+  const sprint = "20260524092700_sprint_7_portfolio_and_market";
+  for (const name of ["amanah_test_baseline", "amanah_test_sprint"]) {
+    const retryEnv = envFor(name);
+    const cli = (...args) => execute(process.execPath, ["node_modules/prisma/build/index.js", ...args], retryEnv);
+    await admin.$executeRawUnsafe("CREATE DATABASE " + name);
+    cli("db", "push", "--skip-generate", "--schema", "prisma/disposable/legacy.prisma");
+    cli("migrate", "resolve", "--applied", baseline);
+    if (name === "amanah_test_sprint") {
+      cli("db", "execute", "--schema", "prisma/schema.prisma", "--file", "prisma/migrations/" + sprint + "/migration.sql");
+      cli("migrate", "resolve", "--applied", sprint);
+    }
+    const retryDb = client(name);
+    const ledger = () => retryDb.$queryRaw`SELECT * FROM "_prisma_migrations" ORDER BY migration_name`;
+    const ddl = () => cli("migrate", "diff", "--from-empty", "--to-schema-datasource", "prisma/schema.prisma", "--script");
+    await retryDb.$executeRaw`CREATE TABLE unexpected_drift(id INTEGER)`;
+    const recorded = await ledger();
+    const drifted = ddl();
+    assert.match(cmd(retryEnv, "upgrade-legacy", 1), /differs from the recorded migration checkpoint/);
+    assert.deepEqual(await ledger(), recorded);
+    assert.equal(ddl(), drifted);
+    await retryDb.$executeRaw`DROP TABLE unexpected_drift`;
+    await retryDb.$executeRaw`UPDATE "_prisma_migrations" SET checksum = 'unknown' WHERE migration_name = ${baseline}`;
+    const invalid = await ledger();
+    assert.match(cmd(retryEnv, "upgrade-legacy", 1), /history differs from a reviewed checkpoint/);
+    assert.deepEqual(await ledger(), invalid);
+    await retryDb.$executeRaw`UPDATE "_prisma_migrations" SET checksum = ${recorded[0].checksum} WHERE migration_name = ${baseline}`;
+    cmd(retryEnv, "upgrade-legacy");
+    cmd(retryEnv, "verify");
+  }
+  console.log("B2 retries passed: recorded baseline and Sprint 7 drift rejected without ledger or schema changes; known checkpoints resumed.");
 } finally {
   await Promise.all(clients.map((db) => db.$disconnect()));
   if (started)

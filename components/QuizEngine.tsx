@@ -157,10 +157,10 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
                 return (
                   <label
                     key={opt.id}
-                    className={`flex items-center gap-3 rounded-xl border px-4 py-3 cursor-pointer transition-all duration-200 ease-out ${
+                    className={`flex items-center gap-3 rounded-xl border px-4 py-3 cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-learning-accent transition-colors duration-200 ease-out ${
                       isSelected
                         ? 'border-learning-accent bg-learning-tint text-learning-highlight'
-                        : 'border-learning-border bg-learning-page text-learning-body hover:border-learning-accent hover:text-learning-strong'
+                        : 'border-learning-control-border bg-learning-page text-learning-body hover:border-learning-accent hover:text-learning-strong'
                     }`}
                   >
                     <input
@@ -174,7 +174,7 @@ export default function QuizEngine({ lessonNumber, onComplete }: QuizEngineProps
                     />
                     <span
                       className={`flex-shrink-0 w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all duration-200 ease-out ${
-                        isSelected ? 'border-learning-accent bg-learning-accent' : 'border-learning-border'
+                        isSelected ? 'border-learning-accent bg-learning-accent' : 'border-learning-control-border'
                       }`}
                       aria-hidden="true"
                     >
