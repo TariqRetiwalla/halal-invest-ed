@@ -1,0 +1,119 @@
+name: Phase 0 CI
+
+# Branch pushes test the candidate; pull requests test GitHub's merge commit.
+# A push to main repeats the native smoke suite on the integrated commit.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Type checking, task: typecheck }
+          - { name: Lint, task: lint }
+          - { name: Unit tests, task: test }
+          - { name: Migration acceptance, task: migrations, postgres: true }
+          - { name: Production build, task: build, postgres: true, fixture: true }
+          - { name: API and database contracts, task: 'test:integration', postgres: true, fixture: true }
+          - { name: Desktop and mobile acceptance, task: 'test:e2e', postgres: true, fixture: true }
+          - { name: Dependency audit, task: audit }
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      AMANAH_DB_ENV: disposable
+      AMANAH_PG_PORT: '55462'
+      DATABASE_URL: postgresql://amanah_fixture:disposable-fixture@127.0.0.1:55462/amanah_test_harness
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify checkout
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "Testing $GITHUB_SHA ($GITHUB_EVENT_NAME)"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify toolchain and install lockfile
+        run: |
+          test "$(node -p 'process.versions.node')" = "$(node -p 'require("./package.json").engines.node')"
+          test "$(npm --version)" = "$(node -p 'require("./package.json").engines.npm')"
+          npm ci --no-audit --no-fund
+      - name: Install PostgreSQL 17 tools
+        if: matrix.postgres
+        run: |
+          if [[ ! -x /usr/lib/postgresql/17/bin/initdb ]]; then
+            sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+            sudo apt-get install --no-install-recommends -y postgresql-17
+          fi
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - name: Prepare isolated native app fixture
+        if: matrix.fixture
+        run: |
+          umask 077
+          fixture_dir="$(mktemp -d "$RUNNER_TEMP/amanah-pg.XXXXXX")"
+          printf '%s\n' disposable-fixture > "$fixture_dir/password"
+          initdb -D "$fixture_dir/data" -U amanah_fixture --auth=scram-sha-256 --pwfile="$fixture_dir/password" --no-locale --encoding=UTF8
+          # The socket directory must also fit PostgreSQL's Unix path length limit.
+          pg_ctl -D "$fixture_dir/data" -l "$fixture_dir/postgres.log" -w start \
+            -o "-h 127.0.0.1 -p $AMANAH_PG_PORT -k $fixture_dir -c amanah.environment=disposable"
+          PGPASSWORD=disposable-fixture createdb -h 127.0.0.1 -p "$AMANAH_PG_PORT" -U amanah_fixture amanah_test_harness
+          node prisma/disposable.mjs bootstrap
+          node prisma/disposable.mjs seed
+      - name: Install pinned Chromium and system dependencies
+        if: matrix.task == 'test:e2e'
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Run check
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          case "$TASK" in
+            migrations) node prisma/disposable/acceptance.mjs ;;
+            audit) npm audit --audit-level=high ;;
+            build) JWT_SECRET="$(openssl rand -hex 32)" npm run build ;;
+            *) npm run "$TASK" ;;
+          esac
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan the tested commit and its ancestors with redaction
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            --output gitleaks.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz' | sha256sum --check
+          tar xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --no-banner --redact=100 --log-opts="$GITHUB_SHA" "$GITHUB_WORKSPACE"
+
+  acceptance:
+    name: Phase 0 acceptance
+    if: always()
+    needs: [checks, secrets]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every check to succeed
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          SECRET_SCAN: ${{ needs.secrets.result }}
+        run: |
+          printf 'Commit %s: application and dependency checks=%s, secret scan=%s\n' "$GITHUB_SHA" "$CHECKS" "$SECRET_SCAN"
+          test "$CHECKS" = success && test "$SECRET_SCAN" = success
